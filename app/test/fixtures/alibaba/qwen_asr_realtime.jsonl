@@ -1,0 +1,20 @@
+{"event_id":"event_1","type":"session.created","session":{"input_audio_format":"pcm","model":"qwen3-asr-flash-realtime","id":"sess_001","turn_detection":{"silence_duration_ms":800,"type":"server_vad","threshold":0.2},"input_audio_transcription":{"model":"qwen3-asr-flash-realtime"},"sample_rate":16000,"modalities":["text"],"object":"realtime.session"}}
+{"event_id":"event_2","type":"session.updated","session":{"id":"sess_001","object":"realtime.session","model":"qwen3-asr-flash-realtime","modalities":["text"],"input_audio_format":"pcm","input_audio_transcription":{"model":"qwen3-asr-flash-realtime"},"turn_detection":{"type":"server_vad","threshold":0.2,"silence_duration_ms":400,"create_response":true,"interrupt_response":true},"sample_rate":16000}}
+{"event_id":"event_3","type":"input_audio_buffer.speech_started","audio_start_ms":856,"item_id":"item_001"}
+{"event_id":"event_4","type":"conversation.item.created","item":{"id":"item_001","object":"realtime.item","type":"message","status":"in_progress","role":"assistant","content":[{"type":"input_audio"}]}}
+{"event_id":"event_5","type":"conversation.item.input_audio_transcription.text","item_id":"item_001","content_index":0,"text":"","stash":"Are","language":"en","emotion":"neutral"}
+{"event_id":"event_6","type":"conversation.item.input_audio_transcription.text","item_id":"item_001","content_index":0,"text":"","stash":"Are we meeting at the","language":"en","emotion":"neutral"}
+{"event_id":"event_7","type":"conversation.item.input_audio_transcription.text","item_id":"item_001","content_index":0,"text":"","stash":"Are we meeting at the station","language":"en","emotion":"neutral"}
+{"event_id":"event_8","type":"input_audio_buffer.speech_stopped","audio_end_ms":3552,"item_id":"item_001"}
+{"event_id":"event_9","type":"input_audio_buffer.committed","item_id":"item_001"}
+{"event_id":"event_10","type":"conversation.item.input_audio_transcription.text","item_id":"item_001","content_index":0,"text":"","stash":"Are we meeting at the station tomorrow afternoon?","language":"en","emotion":"neutral"}
+{"event_id":"event_11","type":"conversation.item.input_audio_transcription.completed","item_id":"item_001","content_index":0,"transcript":"Are we meeting at the station tomorrow afternoon?","language":"en","emotion":"neutral","usage":{"duration":4,"total_tokens":60,"input_tokens":44,"output_tokens":16,"input_tokens_details":{"text_tokens":3,"audio_tokens":41},"output_tokens_details":{"text_tokens":16}}}
+{"event_id":"event_12","type":"input_audio_buffer.speech_started","audio_start_ms":5336,"item_id":"item_002"}
+{"event_id":"event_13","type":"conversation.item.created","previous_item_id":"item_001","item":{"id":"item_002","object":"realtime.item","type":"message","status":"in_progress","role":"assistant","content":[{"type":"input_audio"}]}}
+{"event_id":"event_14","type":"conversation.item.input_audio_transcription.text","item_id":"item_002","content_index":0,"text":"","stash":"我们","language":"zh","emotion":"neutral"}
+{"event_id":"event_15","type":"conversation.item.input_audio_transcription.text","item_id":"item_002","content_index":0,"text":"","stash":"我们明天下午","language":"zh","emotion":"neutral"}
+{"event_id":"event_16","type":"input_audio_buffer.speech_stopped","audio_end_ms":9056,"item_id":"item_002"}
+{"event_id":"event_17","type":"input_audio_buffer.committed","previous_item_id":"item_001","item_id":"item_002"}
+{"event_id":"event_18","type":"conversation.item.input_audio_transcription.text","item_id":"item_002","content_index":0,"text":"","stash":"我们明天下午在车站见面。","language":"zh","emotion":"neutral"}
+{"event_id":"event_19","type":"conversation.item.input_audio_transcription.completed","item_id":"item_002","content_index":0,"transcript":"我们明天下午在车站见面。","language":"zh","emotion":"neutral","usage":{"duration":9,"total_tokens":131,"input_tokens":101,"output_tokens":30,"input_tokens_details":{"text_tokens":6,"audio_tokens":95},"output_tokens_details":{"text_tokens":30}}}
+{"event_id":"event_20","type":"session.finished"}

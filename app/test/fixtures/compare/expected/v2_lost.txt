@@ -1,0 +1,10 @@
+== v2 call v2_lost ==
+Length: 5.00 call minutes. Utterances: 3 saved, 1 lost.
+Duplicate cards | 0 | 3 saved | 0.0 per 100
+Lost speech | 2 | 3 saved + 1 lost = 4 | 50.0 per 100
+Wrong direction | 0 | 3 saved | 0.0 per 100
+Cards for a sound that was not speech | 0 | 3 saved | 0.0 per 100
+Restarts without a network drop | 0 | 5.00 call minutes | 0.000 per minute (0.0 per hour)
+Utterances without voice | 0 | 3 saved | 0.0 per 100
+Lost: samples 144000 to 176000, a whole utterance
+Lost: samples 276000 to 290000, inside the utterance of s3

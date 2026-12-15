@@ -1,0 +1,13 @@
+{"event_id":"event_001","type":"session.created","session":{"sample_rate":24000,"mode":"server_commit","object":"realtime.session","response_format":"pcm","model":"qwen3-tts-flash-realtime","id":"sess_001","voice":"Cherry"}}
+{"event_id":"event_002","type":"session.updated","session":{"id":"sess_001","object":"realtime.session","model":"qwen3-tts-flash-realtime","voice":"Ethan","mode":"commit","response_format":"pcm","sample_rate":24000,"language_type":"chinese"}}
+{"event_id":"event_003","type":"input_text_buffer.committed","item_id":""}
+{"event_id":"event_004","type":"response.created","response":{"id":"resp_001","object":"realtime.response","conversation_id":"","status":"in_progress","voice":"Ethan","output":[]}}
+{"event_id":"event_005","type":"response.output_item.added","response_id":"resp_001","output_index":0,"item":{"id":"item_001","object":"realtime.item","type":"message","status":"in_progress","role":"assistant","content":[]}}
+{"event_id":"event_006","type":"response.content_part.added","response_id":"resp_001","item_id":"item_001","output_index":0,"content_index":0,"part":{"type":"audio","text":""}}
+{"event_id":"event_007","type":"response.audio.delta","response_id":"resp_001","item_id":"item_001","output_index":0,"content_index":0,"delta":"AQID"}
+{"event_id":"event_008","type":"response.audio.delta","response_id":"resp_001","item_id":"item_001","output_index":0,"content_index":0,"delta":"BAUGBwg="}
+{"event_id":"event_009","type":"response.audio.done","response_id":"resp_001","item_id":"item_001","output_index":0,"content_index":0}
+{"event_id":"event_010","type":"response.content_part.done","response_id":"resp_001","item_id":"item_001","output_index":0,"content_index":0,"part":{"type":"audio","text":""}}
+{"event_id":"event_011","type":"response.output_item.done","response_id":"resp_001","output_index":0,"item":{"id":"item_001","object":"realtime.item","type":"message","status":"completed","role":"assistant","output":{"usage":{"input_tokens":8,"output_tokens":26,"total_tokens":34,"input_tokens_details":{"text_tokens":8},"output_tokens_details":{"audio_tokens":26,"text_tokens":0}}}}}
+{"event_id":"event_012","type":"response.done","response":{"id":"resp_001","object":"realtime.response","conversation_id":"","status":"completed","modalities":["text","audio"],"voice":"Ethan","output":[{"id":"item_001","object":"realtime.item","type":"message","status":"completed","role":"assistant","content":[{"type":"audio","transcript":""}]}],"usage":{"characters":27,"total_tokens":34,"input_tokens":8,"output_tokens":26,"input_tokens_details":{"text_tokens":8},"output_tokens_details":{"text_tokens":0,"audio_tokens":26}}}}
+{"event_id":"event_13","type":"session.finished"}

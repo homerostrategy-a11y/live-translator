@@ -1,0 +1,6 @@
+== v2 call v2_speed ==
+Length: 5.00 call minutes. Utterances: 22 saved, lost not available.
+Utterances without voice | 2 | 22 saved | 9.1 per 100
+Translated text appears: median 500 ms, p95 700 ms (20 counted)
+Voice starts: median 1300 ms, p95 over the limit (20 counted)
+Held up by a microphone gap, counted apart: 2 (s21, s22)

@@ -1,0 +1,20 @@
+== v1 call v1_call_b ==
+Length: 1.33 call minutes. Utterances: 5 saved, 2 lost.
+Duplicate cards | 0 | 5 saved | 0.0 per 100
+Lost speech | 2 | 5 saved + 2 lost = 7 | 28.6 per 100
+Wrong direction | 0 | 5 saved | 0.0 per 100
+Cards for a sound that was not speech | 0 | 5 saved | 0.0 per 100
+Restarts without a network drop | 0 | 1.33 call minutes | 0.000 per minute (0.0 per hour)
+Utterances without voice | 0 | 5 saved | 0.0 per 100
+Lost: no reply with speech detected at 20:38:30.880
+Lost: no reply with speech detected at 20:38:57.993
+Duplicates across a one-connection restart cannot be seen: en_to_zh opened alone at 20:39:04.283, and both connections saved turns on audio clocks that then differ by an amount v1's journal does not hold (the audio it sends again after a reconnect).
+Translated text appears: median -285 ms, p95 1329 ms (5 counted)
+Voice starts: median 1098 ms, p95 5828 ms (5 counted)
+Green marks: 0
+Also: saved turns 5
+Also: replies thrown away 3 (language 3)
+Also: no-reply rows 4, with speech detected 3
+Also: restart rows 0 (restart: no reaction to speech)
+Also: planned refreshes 0 rows
+Also: connection closes 5 (restart: connection closed (1001) 1, restart: connection closed (1002) 4)

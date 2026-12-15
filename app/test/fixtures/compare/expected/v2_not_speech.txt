@@ -1,0 +1,9 @@
+== v2 call v2_not_speech ==
+Length: 5.00 call minutes. Utterances: 3 saved, 0 lost.
+Duplicate cards | 0 | 3 saved | 0.0 per 100
+Lost speech | 0 | 3 saved + 0 lost = 3 | 0.0 per 100
+Wrong direction | 0 | 3 saved | 0.0 per 100
+Cards for a sound that was not speech | 1 | 3 saved | 33.3 per 100
+Restarts without a network drop | 0 | 5.00 call minutes | 0.000 per minute (0.0 per hour)
+Utterances without voice | 0 | 3 saved | 0.0 per 100
+Not speech: s2

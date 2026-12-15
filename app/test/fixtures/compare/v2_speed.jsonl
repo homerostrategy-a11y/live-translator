@@ -1,0 +1,111 @@
+{"type": "session_start", "session": "v2_speed", "app": "live_translator_2", "build": "fixture", "mode": "live", "started_at": "2026-12-06T10:00:00.000", "lang1": "en", "lang2": "zh", "save_source_audio": true, "recording": "v2_speed.wav"}
+{"type": "trace", "event": "connection", "at_ms": 40, "state": "open", "first_sample": 0, "replay_ms": 0}
+{"type": "sentence", "id": "s1", "turn_id": "t1", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "Speed sentence 1.", "start_sample": 16000, "end_sample": 48000, "speech_end_mono_ms": 3000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s1", "translated_text": "(Speed sentence 1.)", "first_text_ms": 320, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s1", "first_audio_mixer_ms": 940}
+{"type": "sentence_update", "id": "s1", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s1", "state": "played"}
+{"type": "sentence", "id": "s2", "turn_id": "t2", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "速度测试第2句。", "start_sample": 80000, "end_sample": 112000, "speech_end_mono_ms": 7000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s2", "translated_text": "(速度测试第2句。)", "first_text_ms": 340, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s2", "first_audio_mixer_ms": 980}
+{"type": "sentence_update", "id": "s2", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s2", "state": "played"}
+{"type": "sentence", "id": "s3", "turn_id": "t3", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "Speed sentence 3.", "start_sample": 144000, "end_sample": 176000, "speech_end_mono_ms": 11000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s3", "translated_text": "(Speed sentence 3.)", "first_text_ms": 360, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s3", "first_audio_mixer_ms": 1020}
+{"type": "sentence_update", "id": "s3", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s3", "state": "played"}
+{"type": "sentence", "id": "s4", "turn_id": "t4", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "速度测试第4句。", "start_sample": 208000, "end_sample": 240000, "speech_end_mono_ms": 15000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s4", "translated_text": "(速度测试第4句。)", "first_text_ms": 380, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s4", "first_audio_mixer_ms": 1060}
+{"type": "sentence_update", "id": "s4", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s4", "state": "played"}
+{"type": "sentence", "id": "s5", "turn_id": "t5", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "Speed sentence 5.", "start_sample": 272000, "end_sample": 304000, "speech_end_mono_ms": 19000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s5", "translated_text": "(Speed sentence 5.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s5", "first_audio_mixer_ms": 1100}
+{"type": "sentence_update", "id": "s5", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s5", "state": "played"}
+{"type": "sentence", "id": "s6", "turn_id": "t6", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "速度测试第6句。", "start_sample": 336000, "end_sample": 368000, "speech_end_mono_ms": 23000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s6", "translated_text": "(速度测试第6句。)", "first_text_ms": 420, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s6", "first_audio_mixer_ms": 1140}
+{"type": "sentence_update", "id": "s6", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s6", "state": "played"}
+{"type": "sentence", "id": "s7", "turn_id": "t7", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "Speed sentence 7.", "start_sample": 400000, "end_sample": 432000, "speech_end_mono_ms": 27000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s7", "translated_text": "(Speed sentence 7.)", "first_text_ms": 440, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s7", "first_audio_mixer_ms": 1180}
+{"type": "sentence_update", "id": "s7", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s7", "state": "played"}
+{"type": "sentence", "id": "s8", "turn_id": "t8", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "速度测试第8句。", "start_sample": 464000, "end_sample": 496000, "speech_end_mono_ms": 31000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s8", "translated_text": "(速度测试第8句。)", "first_text_ms": 460, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s8", "first_audio_mixer_ms": 1220}
+{"type": "sentence_update", "id": "s8", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s8", "state": "played"}
+{"type": "sentence", "id": "s9", "turn_id": "t9", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "Speed sentence 9.", "start_sample": 528000, "end_sample": 560000, "speech_end_mono_ms": 35000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s9", "translated_text": "(Speed sentence 9.)", "first_text_ms": 480, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s9", "first_audio_mixer_ms": 1260}
+{"type": "sentence_update", "id": "s9", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s9", "state": "played"}
+{"type": "sentence", "id": "s10", "turn_id": "t10", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "速度测试第10句。", "start_sample": 592000, "end_sample": 624000, "speech_end_mono_ms": 39000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s10", "translated_text": "(速度测试第10句。)", "first_text_ms": 500, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s10", "first_audio_mixer_ms": 1300}
+{"type": "sentence_update", "id": "s10", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s10", "state": "played"}
+{"type": "sentence", "id": "s11", "turn_id": "t11", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "Speed sentence 11.", "start_sample": 656000, "end_sample": 688000, "speech_end_mono_ms": 43000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s11", "translated_text": "(Speed sentence 11.)", "first_text_ms": 520, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s11", "first_audio_mixer_ms": 1340}
+{"type": "sentence_update", "id": "s11", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s11", "state": "played"}
+{"type": "sentence", "id": "s12", "turn_id": "t12", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "速度测试第12句。", "start_sample": 720000, "end_sample": 752000, "speech_end_mono_ms": 47000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s12", "translated_text": "(速度测试第12句。)", "first_text_ms": 540, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s12", "first_audio_mixer_ms": 1380}
+{"type": "sentence_update", "id": "s12", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s12", "state": "played"}
+{"type": "sentence", "id": "s13", "turn_id": "t13", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "Speed sentence 13.", "start_sample": 784000, "end_sample": 816000, "speech_end_mono_ms": 51000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s13", "translated_text": "(Speed sentence 13.)", "first_text_ms": 560, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s13", "first_audio_mixer_ms": 1420}
+{"type": "sentence_update", "id": "s13", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s13", "state": "played"}
+{"type": "sentence", "id": "s14", "turn_id": "t14", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "速度测试第14句。", "start_sample": 848000, "end_sample": 880000, "speech_end_mono_ms": 55000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s14", "translated_text": "(速度测试第14句。)", "first_text_ms": 580, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s14", "first_audio_mixer_ms": 1460}
+{"type": "sentence_update", "id": "s14", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s14", "state": "played"}
+{"type": "sentence", "id": "s15", "turn_id": "t15", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "Speed sentence 15.", "start_sample": 912000, "end_sample": 944000, "speech_end_mono_ms": 59000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s15", "translated_text": "(Speed sentence 15.)", "first_text_ms": 600, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s15", "first_audio_mixer_ms": 1500}
+{"type": "sentence_update", "id": "s15", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s15", "state": "played"}
+{"type": "sentence", "id": "s16", "turn_id": "t16", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "速度测试第16句。", "start_sample": 976000, "end_sample": 1008000, "speech_end_mono_ms": 63000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s16", "translated_text": "(速度测试第16句。)", "first_text_ms": 620, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s16", "first_audio_mixer_ms": 1540}
+{"type": "sentence_update", "id": "s16", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s16", "state": "played"}
+{"type": "sentence", "id": "s17", "turn_id": "t17", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "Speed sentence 17.", "start_sample": 1040000, "end_sample": 1072000, "speech_end_mono_ms": 67000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s17", "translated_text": "(Speed sentence 17.)", "first_text_ms": 640, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s17", "first_audio_mixer_ms": 1580}
+{"type": "sentence_update", "id": "s17", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s17", "state": "played"}
+{"type": "sentence", "id": "s18", "turn_id": "t18", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "速度测试第18句。", "start_sample": 1104000, "end_sample": 1136000, "speech_end_mono_ms": 71000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s18", "translated_text": "(速度测试第18句。)", "first_text_ms": 660, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s18", "first_audio_mixer_ms": 1620}
+{"type": "sentence_update", "id": "s18", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s18", "state": "played"}
+{"type": "sentence", "id": "s19", "turn_id": "t19", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "Speed sentence 19.", "start_sample": 1168000, "end_sample": 1200000, "speech_end_mono_ms": 75000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s19", "translated_text": "(Speed sentence 19.)", "first_text_ms": 700, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s19", "state": "text_only", "reason": "voice_timeout"}
+{"type": "sentence", "id": "s20", "turn_id": "t20", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "速度测试第20句。", "start_sample": 1232000, "end_sample": 1264000, "speech_end_mono_ms": 79000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s20", "translated_text": "(速度测试第20句。)", "first_text_ms": 720, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s20", "state": "text_only", "reason": "voice_timeout"}
+{"type": "trace", "event": "mic", "at_ms": 83200, "state": "resumed", "gap_ms": 3000, "sample": 1329600}
+{"type": "sentence", "id": "s21", "turn_id": "t21", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "Speed sentence 21.", "start_sample": 1296000, "end_sample": 1328000, "speech_end_mono_ms": 83000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s21", "translated_text": "(Speed sentence 21.)", "first_text_ms": 5000, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s21", "first_audio_mixer_ms": 6000}
+{"type": "sentence_update", "id": "s21", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s21", "state": "played"}
+{"type": "trace", "event": "mic", "at_ms": 87200, "state": "resumed", "gap_ms": 3000, "sample": 1376000}
+{"type": "sentence", "id": "s22", "turn_id": "t22", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "速度测试第22句。", "start_sample": 1360000, "end_sample": 1392000, "speech_end_mono_ms": 87000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s22", "translated_text": "(速度测试第22句。)", "first_text_ms": 5000, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s22", "first_audio_mixer_ms": 6000}
+{"type": "sentence_update", "id": "s22", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s22", "state": "played"}
+{"type": "session_end", "ended_at": "2026-12-06T11:00:00.000", "duration_ms": 300000, "sentences": 22, "turns": 22, "reconnects": 0, "max_voice_backlog_ms": 0, "voices_dropped_for_backlog": 0}

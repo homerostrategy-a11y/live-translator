@@ -1,0 +1,7 @@
+== v2 call v2_no_recording ==
+Length: 5.00 call minutes. Utterances: 3 saved, lost not available.
+Lost speech | not available | not available | not available
+Wrong direction | not available | 3 saved | not available
+Cards for a sound that was not speech | not available | 3 saved | not available
+Utterances without voice | 1 | 3 saved | 33.3 per 100
+Cards for a sound that was not speech, from the text alone: 1

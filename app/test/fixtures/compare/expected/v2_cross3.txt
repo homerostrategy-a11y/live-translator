@@ -1,0 +1,7 @@
+== v2 call v2_cross3 ==
+Length: 5.00 call minutes. Utterances: 3 saved, 0 lost.
+Lost speech | 0 | 3 saved + 0 lost = 3 | 0.0 per 100
+Wrong direction | 1 | 3 saved | 33.3 per 100
+Cards for a sound that was not speech | 1 | 3 saved | 33.3 per 100
+Wrong direction: s1
+Not speech: s3

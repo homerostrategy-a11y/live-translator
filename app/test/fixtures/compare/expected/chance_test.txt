@@ -1,0 +1,8 @@
+== Chance test: Fisher's exact test, one-sided ==
+Duplicate cards | v1 1 of 13 | v2 1 of 96 | p 0.9867 | not worse
+Lost speech | v1 2 of 15 | v2 4 of 100 | p 0.9713 | not worse
+Wrong direction | v1 0 of 13 | v2 0 of 96 | p 1.0000 | not worse
+Cards for a sound that was not speech | v1 0 of 13 | v2 0 of 96 | p 1.0000 | not worse
+Utterances without voice | v1 1 of 13 | v2 2 of 96 | p 0.9630 | not worse
+Restarts without a network drop | v1 0.262 per minute | v2 0.033 per minute | rates, outside the chance test
+Five counts in all | v1 28.7 per 100 | v2 7.1 per 100

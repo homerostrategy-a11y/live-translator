@@ -1,0 +1,16 @@
+data: {"id":"chatcmpl-qf-1","object":"chat.completion.chunk","created":1796643950,"model":"qwen3.8-flash","choices":[{"delta":{"content":"","role":"assistant"},"finish_reason":null,"logprobs":null,"index":0}],"usage":null}
+
+data: {"id":"chatcmpl-qf-1","object":"chat.completion.chunk","created":1796643950,"model":"qwen3.8-flash","choices":[{"delta":{"content":"We"},"finish_reason":null,"logprobs":null,"index":0}],"usage":null}
+
+data: {"id":"chatcmpl-qf-1","object":"chat.completion.chunk","created":1796643950,"model":"qwen3.8-flash","choices":[{"delta":{"content":" will"},"finish_reason":null,"logprobs":null,"index":0}],"usage":null}
+
+data: {"id":"chatcmpl-qf-1","object":"chat.completion.chunk","created":1796643950,"model":"qwen3.8-flash","choices":[{"delta":{"content":" meet at the railway"},"finish_reason":null,"logprobs":null,"index":0}],"usage":null}
+
+data: {"id":"chatcmpl-qf-1","object":"chat.completion.chunk","created":1796643950,"model":"qwen3.8-flash","choices":[{"delta":{"content":" station tomorrow afternoon."},"finish_reason":null,"logprobs":null,"index":0}],"usage":null}
+
+data: {"id":"chatcmpl-qf-1","object":"chat.completion.chunk","created":1796643950,"model":"qwen3.8-flash","choices":[{"delta":{"content":""},"finish_reason":"stop","logprobs":null,"index":0}],"usage":null}
+
+data: {"id":"chatcmpl-qf-1","object":"chat.completion.chunk","created":1796643950,"model":"qwen3.8-flash","choices":[],"usage":{"prompt_tokens":141,"completion_tokens":10,"total_tokens":151,"prompt_tokens_details":{"cached_tokens":0,"text_tokens":141},"completion_tokens_details":{"text_tokens":10}}}
+
+data: [DONE]
+

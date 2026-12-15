@@ -1,0 +1,2 @@
+{"event_id":"event_0001","type":"session.created","session":{"voice":"Cherry","model":"qwen3-tts-flash-realtime","mode":"server_commit","id":"sess_0001","sample_rate":24000,"object":"realtime.session","response_format":"pcm"}}
+{"code":"Arrearage","message":"Access denied, please make sure your account is in good standing.","request_id":"00000000-0000-0000-0000-000000000002"}

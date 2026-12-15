@@ -1,0 +1,21 @@
+name: local_audio_stream
+description: Local MIT fork of mp_audio_stream (miniaudio) adding multi-device playback, dual independent per-ear lanes, and non-reopening fade clear.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  ffi: ^2.1.2
+
+flutter:
+  plugin:
+    platforms:
+      android:
+        ffiPlugin: true
+      windows:
+        ffiPlugin: true

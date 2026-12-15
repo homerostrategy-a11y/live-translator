@@ -1,0 +1,8 @@
+== v2 call v2_cross1 ==
+Length: 5.00 call minutes. Utterances: 5 saved, 0 lost.
+Lost speech | 0 | 5 saved + 0 lost = 5 | 0.0 per 100
+Wrong direction | not available | 5 saved | not available
+Cards for a sound that was not speech | 0 | 5 saved | 0.0 per 100
+Wrong direction: s2, s5
+Unsettled, wrong direction (the pinned hearings split): s1
+Not settled, wrong direction (no second hearing given): s4

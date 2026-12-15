@@ -1,0 +1,28 @@
+{
+ "call": "v2_cross1.jsonl",
+ "recording": "v2_cross1.wav",
+ "recognizer": "qwen3-asr-flash",
+ "sentences": [
+  {
+   "id": "s1",
+   "start_sample": 16000,
+   "end_sample": 48000,
+   "zh": "哪里可以停车",
+   "en": "Where can I park"
+  },
+  {
+   "id": "s2",
+   "start_sample": 96000,
+   "end_sample": 128000,
+   "zh": "Can I park here",
+   "en": "Can I park here?"
+  },
+  {
+   "id": "s5",
+   "start_sample": 336000,
+   "end_sample": 368000,
+   "zh": "Let us go now.",
+   "en": "Let us go now."
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+id:1
+event:error
+:HTTP_STATUS/400
+data:{"code":"InvalidParameter","message":"Input text is too long (key k3y-fake-0123456789abcdef).","request_id":"req-0002"}
+

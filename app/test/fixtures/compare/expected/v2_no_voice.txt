@@ -1,0 +1,5 @@
+== v2 call v2_no_voice ==
+Length: 5.00 call minutes. Utterances: 5 saved, lost not available.
+Duplicate cards | 0 | 5 saved | 0.0 per 100
+Utterances without voice | 3 | 5 saved | 60.0 per 100
+Without voice: s2, s3, s4

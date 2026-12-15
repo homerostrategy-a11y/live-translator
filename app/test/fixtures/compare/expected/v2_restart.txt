@@ -1,0 +1,10 @@
+== v2 call v2_restart ==
+Length: 5.00 call minutes. Utterances: 2 saved, lost not available.
+Duplicate cards | 0 | 2 saved | 0.0 per 100
+Lost speech | not available | not available | not available
+Wrong direction | not available | 2 saved | not available
+Cards for a sound that was not speech | not available | 2 saved | not available
+Restarts without a network drop | 1 | 5.00 call minutes | 0.200 per minute (12.0 per hour)
+Utterances without voice | 0 | 2 saved | 0.0 per 100
+Restart: at 150000 ms
+Also: connection closes 1 (network 1)

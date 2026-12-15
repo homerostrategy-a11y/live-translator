@@ -1,0 +1,10 @@
+== v2 call v2_duplicate ==
+Length: 5.00 call minutes. Utterances: 3 saved, lost not available.
+Duplicate cards | 1 | 3 saved | 33.3 per 100
+Lost speech | not available | not available | not available
+Wrong direction | not available | 3 saved | not available
+Cards for a sound that was not speech | not available | 3 saved | not available
+Restarts without a network drop | 0 | 5.00 call minutes | 0.000 per minute (0.0 per hour)
+Utterances without voice | 0 | 3 saved | 0.0 per 100
+Duplicate: s2, s3
+Cards for a sound that was not speech, from the text alone: 0

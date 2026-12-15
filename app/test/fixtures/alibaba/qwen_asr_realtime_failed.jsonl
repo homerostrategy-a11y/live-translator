@@ -1,0 +1,4 @@
+{"event_id":"event_20","type":"input_audio_buffer.speech_started","audio_start_ms":7000,"item_id":"item_003"}
+{"event_id":"event_21","type":"input_audio_buffer.speech_stopped","audio_end_ms":9000,"item_id":"item_003"}
+{"event_id":"event_22","type":"input_audio_buffer.committed","previous_item_id":"item_002","item_id":"item_003"}
+{"event_id":"event_23","type":"conversation.item.input_audio_transcription.failed","item_id":"item_003","content_index":0,"error":{"code":"InternalError","message":"Transcription failed for key k3y-fake-0123456789abcdef","param":null}}

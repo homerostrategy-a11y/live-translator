@@ -1,0 +1,2 @@
+{"header":{"task_id":"task-0001","task_uuid":"00000000000000000000000000000003","event":"task-started","attributes":{}},"payload":{}}
+{"header":{"task_id":"task-0001","event":"task-failed","error_code":"Arrearage","error_message":"Access denied, please make sure your account is in good standing."},"payload":{}}

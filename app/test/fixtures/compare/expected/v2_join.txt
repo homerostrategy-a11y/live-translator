@@ -1,0 +1,5 @@
+== v2 call v2_join ==
+Length: 5.00 call minutes. Utterances: 3 saved, lost not available.
+Duplicate cards | 0 | 3 saved | 0.0 per 100
+Utterances without voice | 1 | 3 saved | 33.3 per 100
+Without voice: s1, s2

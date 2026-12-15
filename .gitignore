@@ -1,0 +1,41 @@
+# Private: never committed
+keys.local.json
+*.local.json
+*.local.json.*
+glossary.json
+glossary.json.*
+.env
+secrets/
+sessions/
+recordings/
+voice-sample/
+
+# Build and tool output
+app/build/
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/windows/flutter/ephemeral/
+app/android/.gradle/
+app/android/.kotlin/
+app/android/local.properties
+app/android/key.properties
+*.jks
+*.keystore
+app/android/build/
+app/android/app/build/
+app/packages/*/build/
+app/packages/local_audio_stream/test/build-native/
+**/.cxx/
+*.tmp
+*.bak
+.idea/
+*.iml
+.vscode/
+results/
+__pycache__/
+*.pyc
+reviews/
+
+# Agents' own worktrees
+.claude/

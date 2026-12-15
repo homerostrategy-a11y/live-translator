@@ -1,0 +1,6 @@
+{
+  "_comment": "Copy this file to keys.local.json and paste your Alibaba Model Studio key there (or enter it in Settings). keys.local.json is gitignored and never printed in logs. Without it, the Windows app reads Live Translator 1's keys.local.json (read only). Do NOT use an Alibaba Token Plan key (sk-sp-...); use a standard pay-as-you-go Model Studio key.",
+  "dashscope_api_key": "",
+  "dashscope_region": "cn-beijing",
+  "dashscope_workspace_id": ""
+}

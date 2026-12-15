@@ -1,0 +1,9 @@
+== v2 call v2_worked_case ==
+Length: 30.00 call minutes. Utterances: 96 saved, 4 lost.
+Duplicate cards | 1 | 96 saved | 1.0 per 100
+Lost speech | 4 | 96 saved + 4 lost = 100 | 4.0 per 100
+Wrong direction | 0 | 96 saved | 0.0 per 100
+Cards for a sound that was not speech | 0 | 96 saved | 0.0 per 100
+Restarts without a network drop | 1 | 30.00 call minutes | 0.033 per minute (2.0 per hour)
+Utterances without voice | 2 | 96 saved | 2.1 per 100
+Duplicate: s11, s12, s13

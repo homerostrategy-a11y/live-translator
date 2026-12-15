@@ -1,0 +1,503 @@
+{"type": "session_start", "session": "v2_worked_case_replay_b", "app": "live_translator_2", "build": "fixture", "mode": "replay", "started_at": "2026-12-06T10:00:00.000", "lang1": "en", "lang2": "zh", "save_source_audio": true, "recording": "v2_worked_case_replay_b.wav", "replay_of": "v2_worked_case.wav", "models": {"recognizer": "fixture-recognizer-b"}}
+{"type": "trace", "event": "connection", "at_ms": 40, "state": "open", "first_sample": 0, "replay_ms": 0}
+{"type": "sentence", "id": "s1", "turn_id": "t1", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 0 of the call.", "start_sample": 160000, "end_sample": 208000, "speech_end_mono_ms": 13000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s1", "translated_text": "(This is sentence 0 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s1", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s1", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s1", "state": "played"}
+{"type": "sentence", "id": "s2", "turn_id": "t2", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第1句话。", "start_sample": 448000, "end_sample": 496000, "speech_end_mono_ms": 31000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s2", "translated_text": "(这是电话里的第1句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s2", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s2", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s2", "state": "played"}
+{"type": "sentence", "id": "s3", "turn_id": "t3", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 2 of the call.", "start_sample": 736000, "end_sample": 784000, "speech_end_mono_ms": 49000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s3", "translated_text": "(This is sentence 2 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s3", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s3", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s3", "state": "played"}
+{"type": "sentence", "id": "s4", "turn_id": "t4", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第3句话。", "start_sample": 1024000, "end_sample": 1072000, "speech_end_mono_ms": 67000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s4", "translated_text": "(这是电话里的第3句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s4", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s4", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s4", "state": "played"}
+{"type": "sentence", "id": "s5", "turn_id": "t5", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 4 of the call.", "start_sample": 1312000, "end_sample": 1360000, "speech_end_mono_ms": 85000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s5", "translated_text": "(This is sentence 4 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s5", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s5", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s5", "state": "played"}
+{"type": "sentence", "id": "s6", "turn_id": "t6", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第5句话。", "start_sample": 1600000, "end_sample": 1648000, "speech_end_mono_ms": 103000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s6", "translated_text": "(这是电话里的第5句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s6", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s6", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s6", "state": "played"}
+{"type": "sentence", "id": "s7", "turn_id": "t7", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 6 of the call.", "start_sample": 1888000, "end_sample": 1936000, "speech_end_mono_ms": 121000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s7", "translated_text": "(This is sentence 6 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s7", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s7", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s7", "state": "played"}
+{"type": "sentence", "id": "s8", "turn_id": "t8", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第7句话。", "start_sample": 2176000, "end_sample": 2224000, "speech_end_mono_ms": 139000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s8", "translated_text": "(这是电话里的第7句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s8", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s8", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s8", "state": "played"}
+{"type": "sentence", "id": "s9", "turn_id": "t9", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 8 of the call.", "start_sample": 2464000, "end_sample": 2512000, "speech_end_mono_ms": 157000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s9", "translated_text": "(This is sentence 8 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s9", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s9", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s9", "state": "played"}
+{"type": "sentence", "id": "s10", "turn_id": "t10", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第9句话。", "start_sample": 2752000, "end_sample": 2800000, "speech_end_mono_ms": 175000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s10", "translated_text": "(这是电话里的第9句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s10", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s10", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s10", "state": "played"}
+{"type": "sentence", "id": "s11", "turn_id": "t11", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 10 of the call.", "start_sample": 3040000, "end_sample": 3088000, "speech_end_mono_ms": 193000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s11", "translated_text": "(This is sentence 10 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s11", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s11", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s11", "state": "played"}
+{"type": "sentence", "id": "s12", "turn_id": "t12", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第11句话。", "start_sample": 3328000, "end_sample": 3376000, "speech_end_mono_ms": 211000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s12", "translated_text": "(这是电话里的第11句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s12", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s12", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s12", "state": "played"}
+{"type": "sentence", "id": "s13", "turn_id": "t13", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 12 of the call.", "start_sample": 3616000, "end_sample": 3664000, "speech_end_mono_ms": 229000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s13", "translated_text": "(This is sentence 12 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s13", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s13", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s13", "state": "played"}
+{"type": "sentence", "id": "s14", "turn_id": "t14", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第13句话。", "start_sample": 3904000, "end_sample": 3952000, "speech_end_mono_ms": 247000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s14", "translated_text": "(这是电话里的第13句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s14", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s14", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s14", "state": "played"}
+{"type": "sentence", "id": "s15", "turn_id": "t15", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 14 of the call.", "start_sample": 4192000, "end_sample": 4240000, "speech_end_mono_ms": 265000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s15", "translated_text": "(This is sentence 14 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s15", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s15", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s15", "state": "played"}
+{"type": "sentence", "id": "s16", "turn_id": "t16", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第15句话。", "start_sample": 4480000, "end_sample": 4528000, "speech_end_mono_ms": 283000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s16", "translated_text": "(这是电话里的第15句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s16", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s16", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s16", "state": "played"}
+{"type": "sentence", "id": "s17", "turn_id": "t17", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 16 of the call.", "start_sample": 4768000, "end_sample": 4816000, "speech_end_mono_ms": 301000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s17", "translated_text": "(This is sentence 16 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s17", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s17", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s17", "state": "played"}
+{"type": "sentence", "id": "s18", "turn_id": "t18", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第17句话。", "start_sample": 5056000, "end_sample": 5104000, "speech_end_mono_ms": 319000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s18", "translated_text": "(这是电话里的第17句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s18", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s18", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s18", "state": "played"}
+{"type": "sentence", "id": "s19", "turn_id": "t19", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 18 of the call.", "start_sample": 5344000, "end_sample": 5392000, "speech_end_mono_ms": 337000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s19", "translated_text": "(This is sentence 18 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s19", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s19", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s19", "state": "played"}
+{"type": "sentence", "id": "s20", "turn_id": "t20", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第19句话。", "start_sample": 5632000, "end_sample": 5680000, "speech_end_mono_ms": 355000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s20", "translated_text": "(这是电话里的第19句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s20", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s20", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s20", "state": "played"}
+{"type": "sentence", "id": "s21", "turn_id": "t21", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 20 of the call.", "start_sample": 5920000, "end_sample": 5968000, "speech_end_mono_ms": 373000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s21", "translated_text": "(This is sentence 20 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s21", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s21", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s21", "state": "played"}
+{"type": "sentence", "id": "s22", "turn_id": "t22", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第21句话。", "start_sample": 6208000, "end_sample": 6256000, "speech_end_mono_ms": 391000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s22", "translated_text": "(这是电话里的第21句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s22", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s22", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s22", "state": "played"}
+{"type": "sentence", "id": "s23", "turn_id": "t23", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 22 of the call.", "start_sample": 6496000, "end_sample": 6544000, "speech_end_mono_ms": 409000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s23", "translated_text": "(This is sentence 22 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s23", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s23", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s23", "state": "played"}
+{"type": "sentence", "id": "s24", "turn_id": "t24", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第23句话。", "start_sample": 6784000, "end_sample": 6832000, "speech_end_mono_ms": 427000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s24", "translated_text": "(这是电话里的第23句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s24", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s24", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s24", "state": "played"}
+{"type": "sentence", "id": "s25", "turn_id": "t25", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 24 of the call.", "start_sample": 7072000, "end_sample": 7120000, "speech_end_mono_ms": 445000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s25", "translated_text": "(This is sentence 24 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s25", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s25", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s25", "state": "played"}
+{"type": "sentence", "id": "s26", "turn_id": "t26", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第25句话。", "start_sample": 7360000, "end_sample": 7408000, "speech_end_mono_ms": 463000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s26", "translated_text": "(这是电话里的第25句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s26", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s26", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s26", "state": "played"}
+{"type": "sentence", "id": "s27", "turn_id": "t27", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 26 of the call.", "start_sample": 7648000, "end_sample": 7696000, "speech_end_mono_ms": 481000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s27", "translated_text": "(This is sentence 26 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s27", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s27", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s27", "state": "played"}
+{"type": "sentence", "id": "s28", "turn_id": "t28", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第27句话。", "start_sample": 7936000, "end_sample": 7984000, "speech_end_mono_ms": 499000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s28", "translated_text": "(这是电话里的第27句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s28", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s28", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s28", "state": "played"}
+{"type": "sentence", "id": "s29", "turn_id": "t29", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 28 of the call.", "start_sample": 8224000, "end_sample": 8272000, "speech_end_mono_ms": 517000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s29", "translated_text": "(This is sentence 28 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s29", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s29", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s29", "state": "played"}
+{"type": "sentence", "id": "s30", "turn_id": "t30", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第29句话。", "start_sample": 8512000, "end_sample": 8560000, "speech_end_mono_ms": 535000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s30", "translated_text": "(这是电话里的第29句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s30", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s30", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s30", "state": "played"}
+{"type": "sentence", "id": "s31", "turn_id": "t31", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 30 of the call.", "start_sample": 8800000, "end_sample": 8848000, "speech_end_mono_ms": 553000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s31", "translated_text": "(This is sentence 30 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s31", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s31", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s31", "state": "played"}
+{"type": "sentence", "id": "s32", "turn_id": "t32", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第31句话。", "start_sample": 9088000, "end_sample": 9136000, "speech_end_mono_ms": 571000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s32", "translated_text": "(这是电话里的第31句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s32", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s32", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s32", "state": "played"}
+{"type": "sentence", "id": "s33", "turn_id": "t33", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 32 of the call.", "start_sample": 9376000, "end_sample": 9424000, "speech_end_mono_ms": 589000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s33", "translated_text": "(This is sentence 32 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s33", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s33", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s33", "state": "played"}
+{"type": "sentence", "id": "s34", "turn_id": "t34", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第33句话。", "start_sample": 9664000, "end_sample": 9712000, "speech_end_mono_ms": 607000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s34", "translated_text": "(这是电话里的第33句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s34", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s34", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s34", "state": "played"}
+{"type": "sentence", "id": "s35", "turn_id": "t35", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 34 of the call.", "start_sample": 9952000, "end_sample": 10000000, "speech_end_mono_ms": 625000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s35", "translated_text": "(This is sentence 34 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s35", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s35", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s35", "state": "played"}
+{"type": "sentence", "id": "s36", "turn_id": "t36", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第35句话。", "start_sample": 10240000, "end_sample": 10288000, "speech_end_mono_ms": 643000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s36", "translated_text": "(这是电话里的第35句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s36", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s36", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s36", "state": "played"}
+{"type": "sentence", "id": "s37", "turn_id": "t37", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 36 of the call.", "start_sample": 10528000, "end_sample": 10576000, "speech_end_mono_ms": 661000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s37", "translated_text": "(This is sentence 36 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s37", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s37", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s37", "state": "played"}
+{"type": "sentence", "id": "s38", "turn_id": "t38", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第37句话。", "start_sample": 10816000, "end_sample": 10864000, "speech_end_mono_ms": 679000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s38", "translated_text": "(这是电话里的第37句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s38", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s38", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s38", "state": "played"}
+{"type": "sentence", "id": "s39", "turn_id": "t39", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 38 of the call.", "start_sample": 11104000, "end_sample": 11152000, "speech_end_mono_ms": 697000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s39", "translated_text": "(This is sentence 38 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s39", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s39", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s39", "state": "played"}
+{"type": "sentence", "id": "s40", "turn_id": "t40", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第39句话。", "start_sample": 11392000, "end_sample": 11440000, "speech_end_mono_ms": 715000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s40", "translated_text": "(这是电话里的第39句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s40", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s40", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s40", "state": "played"}
+{"type": "sentence", "id": "s41", "turn_id": "t41", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 40 of the call.", "start_sample": 11680000, "end_sample": 11728000, "speech_end_mono_ms": 733000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s41", "translated_text": "(This is sentence 40 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s41", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s41", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s41", "state": "played"}
+{"type": "sentence", "id": "s42", "turn_id": "t42", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第41句话。", "start_sample": 11968000, "end_sample": 12016000, "speech_end_mono_ms": 751000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s42", "translated_text": "(这是电话里的第41句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s42", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s42", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s42", "state": "played"}
+{"type": "sentence", "id": "s43", "turn_id": "t43", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 42 of the call.", "start_sample": 12256000, "end_sample": 12304000, "speech_end_mono_ms": 769000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s43", "translated_text": "(This is sentence 42 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s43", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s43", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s43", "state": "played"}
+{"type": "sentence", "id": "s44", "turn_id": "t44", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第43句话。", "start_sample": 12544000, "end_sample": 12592000, "speech_end_mono_ms": 787000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s44", "translated_text": "(这是电话里的第43句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s44", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s44", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s44", "state": "played"}
+{"type": "sentence", "id": "s45", "turn_id": "t45", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 44 of the call.", "start_sample": 12832000, "end_sample": 12880000, "speech_end_mono_ms": 805000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s45", "translated_text": "(This is sentence 44 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s45", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s45", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s45", "state": "played"}
+{"type": "sentence", "id": "s46", "turn_id": "t46", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第45句话。", "start_sample": 13120000, "end_sample": 13168000, "speech_end_mono_ms": 823000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s46", "translated_text": "(这是电话里的第45句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s46", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s46", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s46", "state": "played"}
+{"type": "sentence", "id": "s47", "turn_id": "t47", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 46 of the call.", "start_sample": 13408000, "end_sample": 13456000, "speech_end_mono_ms": 841000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s47", "translated_text": "(This is sentence 46 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s47", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s47", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s47", "state": "played"}
+{"type": "sentence", "id": "s48", "turn_id": "t48", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第47句话。", "start_sample": 13696000, "end_sample": 13744000, "speech_end_mono_ms": 859000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s48", "translated_text": "(这是电话里的第47句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s48", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s48", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s48", "state": "played"}
+{"type": "sentence", "id": "s49", "turn_id": "t49", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 48 of the call.", "start_sample": 13984000, "end_sample": 14032000, "speech_end_mono_ms": 877000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s49", "translated_text": "(This is sentence 48 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s49", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s49", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s49", "state": "played"}
+{"type": "sentence", "id": "s50", "turn_id": "t50", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第49句话。", "start_sample": 14272000, "end_sample": 14320000, "speech_end_mono_ms": 895000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s50", "translated_text": "(这是电话里的第49句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s50", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s50", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s50", "state": "played"}
+{"type": "sentence", "id": "s51", "turn_id": "t51", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 50 of the call.", "start_sample": 14560000, "end_sample": 14608000, "speech_end_mono_ms": 913000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s51", "translated_text": "(This is sentence 50 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s51", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s51", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s51", "state": "played"}
+{"type": "sentence", "id": "s52", "turn_id": "t52", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第51句话。", "start_sample": 14848000, "end_sample": 14896000, "speech_end_mono_ms": 931000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s52", "translated_text": "(这是电话里的第51句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s52", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s52", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s52", "state": "played"}
+{"type": "sentence", "id": "s53", "turn_id": "t53", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 52 of the call.", "start_sample": 15136000, "end_sample": 15184000, "speech_end_mono_ms": 949000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s53", "translated_text": "(This is sentence 52 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s53", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s53", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s53", "state": "played"}
+{"type": "sentence", "id": "s54", "turn_id": "t54", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第53句话。", "start_sample": 15424000, "end_sample": 15472000, "speech_end_mono_ms": 967000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s54", "translated_text": "(这是电话里的第53句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s54", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s54", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s54", "state": "played"}
+{"type": "sentence", "id": "s55", "turn_id": "t55", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 54 of the call.", "start_sample": 15712000, "end_sample": 15760000, "speech_end_mono_ms": 985000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s55", "translated_text": "(This is sentence 54 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s55", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s55", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s55", "state": "played"}
+{"type": "sentence", "id": "s56", "turn_id": "t56", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第55句话。", "start_sample": 16000000, "end_sample": 16048000, "speech_end_mono_ms": 1003000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s56", "translated_text": "(这是电话里的第55句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s56", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s56", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s56", "state": "played"}
+{"type": "sentence", "id": "s57", "turn_id": "t57", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 56 of the call.", "start_sample": 16288000, "end_sample": 16336000, "speech_end_mono_ms": 1021000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s57", "translated_text": "(This is sentence 56 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s57", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s57", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s57", "state": "played"}
+{"type": "sentence", "id": "s58", "turn_id": "t58", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第57句话。", "start_sample": 16576000, "end_sample": 16624000, "speech_end_mono_ms": 1039000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s58", "translated_text": "(这是电话里的第57句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s58", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s58", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s58", "state": "played"}
+{"type": "sentence", "id": "s59", "turn_id": "t59", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 58 of the call.", "start_sample": 16864000, "end_sample": 16912000, "speech_end_mono_ms": 1057000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s59", "translated_text": "(This is sentence 58 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s59", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s59", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s59", "state": "played"}
+{"type": "sentence", "id": "s60", "turn_id": "t60", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第59句话。", "start_sample": 17152000, "end_sample": 17200000, "speech_end_mono_ms": 1075000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s60", "translated_text": "(这是电话里的第59句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s60", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s60", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s60", "state": "played"}
+{"type": "sentence", "id": "s61", "turn_id": "t61", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 60 of the call.", "start_sample": 17440000, "end_sample": 17488000, "speech_end_mono_ms": 1093000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s61", "translated_text": "(This is sentence 60 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s61", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s61", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s61", "state": "played"}
+{"type": "sentence", "id": "s62", "turn_id": "t62", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第61句话。", "start_sample": 17728000, "end_sample": 17776000, "speech_end_mono_ms": 1111000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s62", "translated_text": "(这是电话里的第61句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s62", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s62", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s62", "state": "played"}
+{"type": "sentence", "id": "s63", "turn_id": "t63", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 62 of the call.", "start_sample": 18016000, "end_sample": 18064000, "speech_end_mono_ms": 1129000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s63", "translated_text": "(This is sentence 62 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s63", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s63", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s63", "state": "played"}
+{"type": "sentence", "id": "s64", "turn_id": "t64", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第63句话。", "start_sample": 18304000, "end_sample": 18352000, "speech_end_mono_ms": 1147000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s64", "translated_text": "(这是电话里的第63句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s64", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s64", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s64", "state": "played"}
+{"type": "sentence", "id": "s65", "turn_id": "t65", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 64 of the call.", "start_sample": 18592000, "end_sample": 18640000, "speech_end_mono_ms": 1165000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s65", "translated_text": "(This is sentence 64 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s65", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s65", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s65", "state": "played"}
+{"type": "sentence", "id": "s66", "turn_id": "t66", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第65句话。", "start_sample": 18880000, "end_sample": 18928000, "speech_end_mono_ms": 1183000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s66", "translated_text": "(这是电话里的第65句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s66", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s66", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s66", "state": "played"}
+{"type": "sentence", "id": "s67", "turn_id": "t67", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 66 of the call.", "start_sample": 19168000, "end_sample": 19216000, "speech_end_mono_ms": 1201000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s67", "translated_text": "(This is sentence 66 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s67", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s67", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s67", "state": "played"}
+{"type": "sentence", "id": "s68", "turn_id": "t68", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第67句话。", "start_sample": 19456000, "end_sample": 19504000, "speech_end_mono_ms": 1219000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s68", "translated_text": "(这是电话里的第67句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s68", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s68", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s68", "state": "played"}
+{"type": "sentence", "id": "s69", "turn_id": "t69", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 68 of the call.", "start_sample": 19744000, "end_sample": 19792000, "speech_end_mono_ms": 1237000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s69", "translated_text": "(This is sentence 68 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s69", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s69", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s69", "state": "played"}
+{"type": "sentence", "id": "s70", "turn_id": "t70", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第69句话。", "start_sample": 20032000, "end_sample": 20080000, "speech_end_mono_ms": 1255000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s70", "translated_text": "(这是电话里的第69句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s70", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s70", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s70", "state": "played"}
+{"type": "sentence", "id": "s71", "turn_id": "t71", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 70 of the call.", "start_sample": 20320000, "end_sample": 20368000, "speech_end_mono_ms": 1273000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s71", "translated_text": "(This is sentence 70 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s71", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s71", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s71", "state": "played"}
+{"type": "sentence", "id": "s72", "turn_id": "t72", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第71句话。", "start_sample": 20608000, "end_sample": 20656000, "speech_end_mono_ms": 1291000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s72", "translated_text": "(这是电话里的第71句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s72", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s72", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s72", "state": "played"}
+{"type": "sentence", "id": "s73", "turn_id": "t73", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 72 of the call.", "start_sample": 20896000, "end_sample": 20944000, "speech_end_mono_ms": 1309000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s73", "translated_text": "(This is sentence 72 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s73", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s73", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s73", "state": "played"}
+{"type": "sentence", "id": "s74", "turn_id": "t74", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第73句话。", "start_sample": 21184000, "end_sample": 21232000, "speech_end_mono_ms": 1327000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s74", "translated_text": "(这是电话里的第73句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s74", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s74", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s74", "state": "played"}
+{"type": "sentence", "id": "s75", "turn_id": "t75", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 74 of the call.", "start_sample": 21472000, "end_sample": 21520000, "speech_end_mono_ms": 1345000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s75", "translated_text": "(This is sentence 74 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s75", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s75", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s75", "state": "played"}
+{"type": "sentence", "id": "s76", "turn_id": "t76", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第75句话。", "start_sample": 21760000, "end_sample": 21808000, "speech_end_mono_ms": 1363000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s76", "translated_text": "(这是电话里的第75句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s76", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s76", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s76", "state": "played"}
+{"type": "sentence", "id": "s77", "turn_id": "t77", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 76 of the call.", "start_sample": 22048000, "end_sample": 22096000, "speech_end_mono_ms": 1381000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s77", "translated_text": "(This is sentence 76 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s77", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s77", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s77", "state": "played"}
+{"type": "sentence", "id": "s78", "turn_id": "t78", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第77句话。", "start_sample": 22336000, "end_sample": 22384000, "speech_end_mono_ms": 1399000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s78", "translated_text": "(这是电话里的第77句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s78", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s78", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s78", "state": "played"}
+{"type": "sentence", "id": "s79", "turn_id": "t79", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 78 of the call.", "start_sample": 22624000, "end_sample": 22672000, "speech_end_mono_ms": 1417000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s79", "translated_text": "(This is sentence 78 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s79", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s79", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s79", "state": "played"}
+{"type": "sentence", "id": "s80", "turn_id": "t80", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第79句话。", "start_sample": 22912000, "end_sample": 22960000, "speech_end_mono_ms": 1435000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s80", "translated_text": "(这是电话里的第79句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s80", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s80", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s80", "state": "played"}
+{"type": "sentence", "id": "s81", "turn_id": "t81", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 80 of the call.", "start_sample": 23200000, "end_sample": 23248000, "speech_end_mono_ms": 1453000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s81", "translated_text": "(This is sentence 80 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s81", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s81", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s81", "state": "played"}
+{"type": "sentence", "id": "s82", "turn_id": "t82", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第81句话。", "start_sample": 23488000, "end_sample": 23536000, "speech_end_mono_ms": 1471000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s82", "translated_text": "(这是电话里的第81句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s82", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s82", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s82", "state": "played"}
+{"type": "sentence", "id": "s83", "turn_id": "t83", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 82 of the call.", "start_sample": 23776000, "end_sample": 23824000, "speech_end_mono_ms": 1489000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s83", "translated_text": "(This is sentence 82 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s83", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s83", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s83", "state": "played"}
+{"type": "sentence", "id": "s84", "turn_id": "t84", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第83句话。", "start_sample": 24064000, "end_sample": 24112000, "speech_end_mono_ms": 1507000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s84", "translated_text": "(这是电话里的第83句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s84", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s84", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s84", "state": "played"}
+{"type": "sentence", "id": "s85", "turn_id": "t85", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 84 of the call.", "start_sample": 24352000, "end_sample": 24400000, "speech_end_mono_ms": 1525000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s85", "translated_text": "(This is sentence 84 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s85", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s85", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s85", "state": "played"}
+{"type": "sentence", "id": "s86", "turn_id": "t86", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第85句话。", "start_sample": 24640000, "end_sample": 24688000, "speech_end_mono_ms": 1543000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s86", "translated_text": "(这是电话里的第85句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s86", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s86", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s86", "state": "played"}
+{"type": "sentence", "id": "s87", "turn_id": "t87", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 86 of the call.", "start_sample": 24928000, "end_sample": 24976000, "speech_end_mono_ms": 1561000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s87", "translated_text": "(This is sentence 86 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s87", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s87", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s87", "state": "played"}
+{"type": "sentence", "id": "s88", "turn_id": "t88", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第87句话。", "start_sample": 25216000, "end_sample": 25264000, "speech_end_mono_ms": 1579000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s88", "translated_text": "(这是电话里的第87句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s88", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s88", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s88", "state": "played"}
+{"type": "sentence", "id": "s89", "turn_id": "t89", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 88 of the call.", "start_sample": 25504000, "end_sample": 25552000, "speech_end_mono_ms": 1597000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s89", "translated_text": "(This is sentence 88 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s89", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s89", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s89", "state": "played"}
+{"type": "sentence", "id": "s90", "turn_id": "t90", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第89句话。", "start_sample": 25792000, "end_sample": 25840000, "speech_end_mono_ms": 1615000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s90", "translated_text": "(这是电话里的第89句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s90", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s90", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s90", "state": "played"}
+{"type": "sentence", "id": "s91", "turn_id": "t91", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 90 of the call.", "start_sample": 26080000, "end_sample": 26128000, "speech_end_mono_ms": 1633000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s91", "translated_text": "(This is sentence 90 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s91", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s91", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s91", "state": "played"}
+{"type": "sentence", "id": "s92", "turn_id": "t92", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第91句话。", "start_sample": 26368000, "end_sample": 26416000, "speech_end_mono_ms": 1651000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s92", "translated_text": "(这是电话里的第91句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s92", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s92", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s92", "state": "played"}
+{"type": "sentence", "id": "s93", "turn_id": "t93", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 92 of the call.", "start_sample": 26656000, "end_sample": 26704000, "speech_end_mono_ms": 1669000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s93", "translated_text": "(This is sentence 92 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s93", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s93", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s93", "state": "played"}
+{"type": "sentence", "id": "s94", "turn_id": "t94", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第93句话。", "start_sample": 26944000, "end_sample": 26992000, "speech_end_mono_ms": 1687000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s94", "translated_text": "(这是电话里的第93句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s94", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s94", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s94", "state": "played"}
+{"type": "sentence", "id": "s95", "turn_id": "t95", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 94 of the call.", "start_sample": 27232000, "end_sample": 27280000, "speech_end_mono_ms": 1705000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s95", "translated_text": "(This is sentence 94 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s95", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s95", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s95", "state": "played"}
+{"type": "sentence", "id": "s96", "turn_id": "t96", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第95句话。", "start_sample": 27520000, "end_sample": 27568000, "speech_end_mono_ms": 1723000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s96", "translated_text": "(这是电话里的第95句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s96", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s96", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s96", "state": "played"}
+{"type": "sentence", "id": "s97", "turn_id": "t97", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 96 of the call.", "start_sample": 27808000, "end_sample": 27856000, "speech_end_mono_ms": 1741000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s97", "translated_text": "(This is sentence 96 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s97", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s97", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s97", "state": "played"}
+{"type": "sentence", "id": "s98", "turn_id": "t98", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第97句话。", "start_sample": 28096000, "end_sample": 28144000, "speech_end_mono_ms": 1759000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s98", "translated_text": "(这是电话里的第97句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s98", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s98", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s98", "state": "played"}
+{"type": "sentence", "id": "s99", "turn_id": "t99", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "This is sentence 98 of the call.", "start_sample": 28384000, "end_sample": 28432000, "speech_end_mono_ms": 1777000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s99", "translated_text": "(This is sentence 98 of the call.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s99", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s99", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s99", "state": "played"}
+{"type": "sentence", "id": "s100", "turn_id": "t100", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "这是电话里的第99句话。", "start_sample": 28672000, "end_sample": 28720000, "speech_end_mono_ms": 1795000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s100", "translated_text": "(这是电话里的第99句话。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s100", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s100", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s100", "state": "played"}
+{"type": "session_end", "ended_at": "2026-12-06T11:00:00.000", "duration_ms": 1800000, "sentences": 100, "turns": 100, "reconnects": 0, "max_voice_backlog_ms": 0, "voices_dropped_for_backlog": 0}

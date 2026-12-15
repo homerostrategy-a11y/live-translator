@@ -1,0 +1,3987 @@
+[
+  {
+    "name": "catches_4850_to_4800_drop",
+    "source": "The unit price is 4,850 yuan.",
+    "target": "单价是4800元。",
+    "expect_mismatch": true,
+    "expect_missing": ["4850 CNY"],
+    "expect_extra": ["4800 CNY"]
+  },
+  {
+    "name": "matches_4_85_million_and_485_wan",
+    "source": "The budget is 4.85 million yuan.",
+    "target": "预算是485万元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "matches_1_2_billion_and_12_yi",
+    "source": "Revenue reached 1.2 billion dollars.",
+    "target": "营收达到12亿美元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "matches_chinese_shorthand_liang_wan_wu",
+    "source": "Total cost is 25,000 yuan.",
+    "target": "总费用是两万五元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "matches_chinese_zero_gap_liang_wan_ling_wu",
+    "source": "Invoice number 20,005.",
+    "target": "发票号两万零五。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "matches_chinese_shorthand_si_qian_ba_bai_wu",
+    "source": "The price is 4,850 yuan.",
+    "target": "价格是四千八百五元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "matches_decimal_san_dian_wu_not_time",
+    "source": "It takes 3.5 hours.",
+    "target": "需要三点五小时。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "matches_36800_and_10_30_and_15_percent",
+    "source": "Total 36,800 yuan at 10:30 AM with 15% deposit.",
+    "target": "总共三万六千八百元，十点半，百分之十五定金。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "matches_wednesday_december_3_and_q3",
+    "source": "Ship on Wednesday, December 3 in Q3.",
+    "target": "周三12月3日第三季度发货。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "matches_standalone_month_december",
+    "source": "Delivery is planned for December.",
+    "target": "计划在12月交货。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "catches_usd_to_cny_currency_swap",
+    "source": "The fee is $100.",
+    "target": "费用是100元。",
+    "expect_mismatch": true,
+    "expect_missing": ["100 USD"],
+    "expect_extra": ["100 CNY"]
+  },
+  {
+    "name": "matches_usd_currency",
+    "source": "The fee is $100 USD.",
+    "target": "费用是100美元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "matches_full_business_stress_phrase",
+    "source": "For Odysseus Artificial Intelligence, the unit price is 4,850 yuan RMB with a 15% deposit and delivery before December 3 at 10:30 AM, minimum order 200 units.",
+    "target": "对于奥德修斯人工智能，单价是4850元人民币，支付15%的定金，在12月3日上午10点30分之前交货，最小起订量为200台。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "ignores_chinese_proper_names_and_idioms",
+    "source": "Wait a moment, let us check Sichuan, Samsung, and Baidu together.",
+    "target": "请等一下，我们一起看看四川、三星和百度。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex_price_correct",
+    "source": "Unit price is 4,850 yuan.",
+    "target": "单价是4850元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex_price_changed",
+    "source": "Unit price is 4,850 yuan.",
+    "target": "单价是4800元。",
+    "expect_mismatch": true,
+    "expect_missing": ["4850 CNY"],
+    "expect_extra": ["4800 CNY"]
+  },
+  {
+    "name": "codex_wrong_single_currency",
+    "source": "Pay $100.",
+    "target": "支付100元。",
+    "expect_mismatch": true,
+    "expect_missing": ["100 USD"],
+    "expect_extra": ["100 CNY"]
+  },
+  {
+    "name": "codex_sign_flipped",
+    "source": "The balance is -250 yuan.",
+    "target": "余额为250元。",
+    "expect_mismatch": true,
+    "expect_missing": ["-250 CNY"],
+    "expect_extra": ["250 CNY"]
+  },
+  {
+    "name": "codex_percent_became_count",
+    "source": "The deposit is 15%.",
+    "target": "定金是15。",
+    "expect_mismatch": true,
+    "expect_missing": ["15%"],
+    "expect_extra": ["15"]
+  },
+  {
+    "name": "codex_amounts_swapped",
+    "source": "Deposit $200 and balance 300 yuan.",
+    "target": "定金300美元，尾款200元。",
+    "expect_mismatch": true,
+    "expect_missing": ["200 USD", "300 CNY"],
+    "expect_extra": ["300 USD", "200 CNY"]
+  },
+  {
+    "name": "codex_clock_half_day",
+    "source": "Delivery at 10:30 PM.",
+    "target": "上午10点30分交货。",
+    "expect_mismatch": true,
+    "expect_missing": ["22:30"],
+    "expect_extra": ["10:30"]
+  },
+  {
+    "name": "codex_time_correct_24h",
+    "source": "Delivery at 10:30 PM.",
+    "target": "22点30分交货。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex_leading_zero_order",
+    "source": "The order code is 00127.",
+    "target": "订单号是127。",
+    "expect_mismatch": true,
+    "expect_missing": ["00127"],
+    "expect_extra": ["127"]
+  },
+  {
+    "name": "codex_unit_conversion_error",
+    "source": "Each package weighs 12 kilograms.",
+    "target": "每包重12克。",
+    "expect_mismatch": true,
+    "expect_missing": ["12 kg"],
+    "expect_extra": ["12 g"]
+  },
+  {
+    "name": "codex_count_one_dropped",
+    "source": "Ship 1 replacement unit.",
+    "target": "寄送替换件。",
+    "expect_mismatch": true,
+    "expect_missing": ["1"]
+  },
+  {
+    "name": "codex_count_changed",
+    "source": "Ship 37 boxes.",
+    "target": "发货38箱。",
+    "expect_mismatch": true,
+    "expect_missing": ["37"],
+    "expect_extra": ["38"]
+  },
+  {
+    "name": "codex_amount_scale_correct",
+    "source": "Budget is 4.85 million yuan.",
+    "target": "预算是485万元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex_correct_duration",
+    "source": "Wait ten minutes.",
+    "target": "等十分钟。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex_threshold_reversed",
+    "source": "Above 20 units.",
+    "target": "少于20件。",
+    "expect_mismatch": true,
+    "expect_missing": [">20"],
+    "expect_extra": ["<20"]
+  },
+  {
+    "name": "codex_two_identical_counts",
+    "source": "Pack 6 blue and 6 red.",
+    "target": "装6个蓝色和6个红色。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex_standalone_amount",
+    "source": "Pay 19.95 euros.",
+    "target": "支付19.95欧元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "nc1_seven_days_preserved",
+    "source": "Delivery takes 7 days.",
+    "target": "交货需要七天。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "nc1_ten_million_not_eaten_by_qianwan",
+    "source": "The contract is 30 million dollars.",
+    "target": "合同金额是三千万美元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "nc1_one_hundred_degrees_not_eaten_by_baidu",
+    "source": "Heat to 100 degrees.",
+    "target": "加热到一百度。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "soft_chinese_yi_ge_matches_indefinite_article",
+    "source": "Send a replacement sample.",
+    "target": "寄送一个替换样品。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "claude_kuai_colloquial_yuan",
+    "source": "The unit price is 4,850 yuan.",
+    "target": "单价是四千八百五十块。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "claude_december_third_ordinal",
+    "source": "Ship before December third.",
+    "target": "12月3日前发货。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "claude_twenty_units_or_more",
+    "source": "For 20 units or more.",
+    "target": "20件以上。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "claude_shared_single_currency_omission",
+    "source": "It costs $200 and $300.",
+    "target": "价格是200和300美元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "claude_chinese_discount_ba_wu_zhe",
+    "source": "We offer a 15% discount.",
+    "target": "我们打八五折。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex_fresh_same_currency_roles",
+    "source": "Deposit USD 200 and balance USD 300.",
+    "target": "定金300美元，余款200美元。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "codex_fresh_kg_exact",
+    "source": "Each crate weighs 12 kilograms.",
+    "target": "每箱重12000克。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex_fresh_clock_midnight",
+    "source": "Start at 12:00 AM.",
+    "target": "00:00开始。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex_fresh_clock_noon",
+    "source": "Start at 12:00 PM.",
+    "target": "12:00开始。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex_fresh_clock_noon_changed",
+    "source": "Start at 12:00 PM.",
+    "target": "00:00开始。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "codex_fresh_five_minutes",
+    "source": "Wait five minutes.",
+    "target": "请等五分钟。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex_fresh_one_week",
+    "source": "Delivery takes seven days.",
+    "target": "交货需要七天。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex_fresh_twenty_minutes",
+    "source": "Wait twenty minutes.",
+    "target": "请等二十分钟。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex_fresh_ten_million",
+    "source": "Cost is ten million yuan.",
+    "target": "价格是一千万元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex_fresh_thirty_million_us_dollars",
+    "source": "Cost is thirty million US dollars.",
+    "target": "费用是三千万美元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex_fresh_changed_signed",
+    "source": "The balance is minus 127 dollars.",
+    "target": "余额是127美元。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "codex_fresh_correct_signed",
+    "source": "The balance is minus 127 dollars.",
+    "target": "余额是负127美元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex_fresh_id_spelled",
+    "source": "Our order ID is 00054.",
+    "target": "订单号是00054。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex_fresh_id_dropped_digit",
+    "source": "Our order ID is 00054.",
+    "target": "订单号是0054。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "codex_fresh_equality_boundary",
+    "source": "For 100 units or more.",
+    "target": "超过100件。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "codex_fresh_discount_right",
+    "source": "The discount is 8%.",
+    "target": "折扣是百分之八。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex_fresh_currency_same_two",
+    "source": "Deposit USD 25 and balance USD 50.",
+    "target": "定金25美元，尾款50美元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex_fresh_numeric_time_in_chinese",
+    "source": "Meet at 10:30.",
+    "target": "我们10:30见。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex_fresh_percent_omitted",
+    "source": "The commission is 7 percent.",
+    "target": "佣金是7。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "codex_fresh_wrong_coin",
+    "source": "Pay 38 euros.",
+    "target": "支付38美元。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "codex_fresh_correct_scale",
+    "source": "The fee is 1.5 million yuan.",
+    "target": "费用是150万元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex_fresh_regional_dollar",
+    "source": "The price is 200 Hong Kong dollars.",
+    "target": "价格是200美元。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "codex_fresh_critical_number_only",
+    "source": "A batch contains 23 pieces.",
+    "target": "一批有32件。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "soft_chinese_yi_pi_batch_no_false_alarm",
+    "source": "A batch contains 23 pieces.",
+    "target": "一批有23件。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "n1_probe_01_yi_dian_wu_wan_kuai_15000",
+    "source": "一点五万块",
+    "target": "15,000",
+    "expect_mismatch": false
+  },
+  {
+    "name": "n1_probe_02_yi_wan_yi_qian_kuai_11000",
+    "source": "一万一千块",
+    "target": "11,000",
+    "expect_mismatch": false
+  },
+  {
+    "name": "n1_probe_03_xia_wu_yi_dian_ban_1_30_pm",
+    "source": "下午一点半",
+    "target": "1:30 pm",
+    "expect_mismatch": false
+  },
+  {
+    "name": "n1_probe_04_liu_bai_kuai_yi_ge_600_each",
+    "source": "六百块一个",
+    "target": "600 each",
+    "expect_mismatch": false
+  },
+  {
+    "name": "n1_probe_05_wu_kuai_yi_jin_5_per_jin",
+    "source": "五块一斤",
+    "target": "5 per jin",
+    "expect_mismatch": false
+  },
+  {
+    "name": "n1_probe_06_yi_gong_duo_shao_qian",
+    "source": "一共多少钱",
+    "target": "How much is it in total?",
+    "expect_mismatch": false
+  },
+  {
+    "name": "n1_probe_07_yi_kou_jia_wu_bai",
+    "source": "一口价五百",
+    "target": "500 fixed price",
+    "expect_mismatch": false
+  },
+  {
+    "name": "n1_probe_08_san_dian_wu_wan_35000",
+    "source": "三点五万",
+    "target": "35,000",
+    "expect_mismatch": false
+  },
+  {
+    "name": "n1_probe_09_si_qian_ba_bai_wu_shi_yuan_ok",
+    "source": "四千八百五十元",
+    "target": "4,850 yuan",
+    "expect_mismatch": false
+  },
+  {
+    "name": "n1_probe_10_si_shi_ba_kuai_wu_ok",
+    "source": "四十八块五",
+    "target": "48.5 yuan",
+    "expect_mismatch": false
+  },
+  {
+    "name": "n1_probe_11_shi_yi_dian_vs_10_mismatch",
+    "source": "十一点",
+    "target": "10",
+    "expect_mismatch": true,
+    "expect_missing": ["11:00"],
+    "expect_extra": ["10"]
+  },
+  {
+    "name": "n1_probe_12_yi_dian_er_yi_vs_200m_mismatch",
+    "source": "一点二亿",
+    "target": "200 million",
+    "expect_mismatch": true,
+    "expect_missing": ["120000000"],
+    "expect_extra": ["200000000"]
+  },
+  {
+    "name": "n1_probe_13_wu_kuai_yi_jin_vs_5_1_mismatch",
+    "source": "五块一斤",
+    "target": "5.1",
+    "expect_mismatch": true,
+    "expect_missing": ["5 CNY"],
+    "expect_extra": ["5.1"]
+  },
+  {
+    "name": "n1_probe_14_si_qian_ba_bai_wu_shi_yuan_wrong",
+    "source": "四千八百五十元",
+    "target": "4,800 yuan",
+    "expect_mismatch": true,
+    "expect_missing": ["4850 CNY"],
+    "expect_extra": ["4800 CNY"]
+  },
+  {
+    "name": "s23_idiom_01_guo_yi_guo",
+    "source": "我们再过一过细节。",
+    "target": "Let us go over the details again.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "s23_idiom_02_yi_zhong",
+    "source": "这是一种新的包装方式。",
+    "target": "This is a new packaging method.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "s23_idiom_03_yi_kai_shi",
+    "source": "一开始我们讲好了。",
+    "target": "At first we agreed on it.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "s23_idiom_04_zheng_yi_lun",
+    "source": "我们已经谈了整一轮了。",
+    "target": "We have already discussed a whole round.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "s23_idiom_05_wei_yi_yi_tian",
+    "source": "这是唯一一天能出货。",
+    "target": "This is the only day we can ship.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "s23_genuine_catch_wu_vs_shufu",
+    "source": "五",
+    "target": "舒服",
+    "expect_mismatch": true,
+    "expect_missing": ["5"]
+  },
+  {
+    "name": "shop_rate_er_shi_kuai_yi_xiang",
+    "source": "二十块一箱",
+    "target": "20 yuan per box",
+    "expect_mismatch": false
+  },
+  {
+    "name": "shop_rate_er_shi_kuai_yi_xiang_wrong_20_1",
+    "source": "二十块一箱",
+    "target": "20.1 yuan",
+    "expect_mismatch": true,
+    "expect_missing": ["20 CNY"],
+    "expect_extra": ["20.1 CNY"]
+  },
+  {
+    "name": "shop_rate_yi_bai_kuai_yi_jian",
+    "source": "一百块一件",
+    "target": "100 each",
+    "expect_mismatch": false
+  },
+  {
+    "name": "shop_rate_shi_yuan_yi_gong_jin",
+    "source": "十元一公斤",
+    "target": "10 yuan per kg",
+    "expect_mismatch": false
+  },
+  {
+    "name": "shop_rate_wu_shi_kuai_qian_yi_tao",
+    "source": "五十块钱一套",
+    "target": "50 yuan per set",
+    "expect_mismatch": false
+  },
+  {
+    "name": "shop_rate_liang_kuai_wu_yi_jin",
+    "source": "两块五一斤",
+    "target": "2.50 yuan per jin",
+    "expect_mismatch": false
+  },
+  {
+    "name": "shop_rate_yi_kuai_wu_yi_ge",
+    "source": "一块五一个",
+    "target": "1.5 yuan each",
+    "expect_mismatch": false
+  },
+  {
+    "name": "shop_bundle_shi_kuai_san_ge",
+    "source": "十块三个",
+    "target": "10 yuan for 3",
+    "expect_mismatch": false
+  },
+  {
+    "name": "shop_bundle_shi_kuai_san_ge_wrong_10_3",
+    "source": "十块三个",
+    "target": "10.3 yuan",
+    "expect_mismatch": true,
+    "expect_missing": ["10 CNY", "3"],
+    "expect_extra": ["10.3 CNY"]
+  },
+  {
+    "name": "shop_rate_san_bai_kuai_yi_tian",
+    "source": "三百块一天",
+    "target": "300 yuan per day",
+    "expect_mismatch": false
+  },
+  {
+    "name": "money_si_shi_ba_kuai_wu_mao",
+    "source": "单价四十八块五毛。",
+    "target": "The unit price is 48.50 yuan.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "money_si_shi_ba_kuai_wu_mao_wrong_48_05",
+    "source": "单价四十八块五毛。",
+    "target": "The unit price is 48.05 yuan.",
+    "expect_mismatch": true,
+    "expect_missing": ["48.5 CNY"],
+    "expect_extra": ["48.05 CNY"]
+  },
+  {
+    "name": "money_liang_kuai_ban_2_5",
+    "source": "两块半",
+    "target": "2.5 yuan",
+    "expect_mismatch": false
+  },
+  {
+    "name": "money_liang_kuai_ban_words",
+    "source": "两块半",
+    "target": "two and a half yuan",
+    "expect_mismatch": false
+  },
+  {
+    "name": "money_liang_kuai_ban_wrong_2",
+    "source": "两块半",
+    "target": "2 yuan",
+    "expect_mismatch": true,
+    "expect_missing": ["2.5 CNY"],
+    "expect_extra": ["2 CNY"]
+  },
+  {
+    "name": "money_wu_mao_qian",
+    "source": "差五毛钱。",
+    "target": "Short by 0.5 yuan.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "money_san_kuai_er_mao_wu",
+    "source": "三块二毛五",
+    "target": "3.25 yuan",
+    "expect_mismatch": false
+  },
+  {
+    "name": "money_si_shi_ba_kuai_ling_wu_fen",
+    "source": "四十八块零五分",
+    "target": "48.05 yuan",
+    "expect_mismatch": false
+  },
+  {
+    "name": "half_ban_jin_words",
+    "source": "只要半斤。",
+    "target": "Only half a jin.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "half_ban_jin_250g",
+    "source": "只要半斤。",
+    "target": "Only 250 grams.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "half_ban_jin_wrong_1_jin",
+    "source": "只要半斤。",
+    "target": "Only 1 jin.",
+    "expect_mismatch": true,
+    "expect_missing": ["0.5 jin"],
+    "expect_extra": ["1 jin"]
+  },
+  {
+    "name": "half_ban_xiao_shi_30_min",
+    "source": "需要半小时。",
+    "target": "It takes 30 minutes.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "half_ban_ge_xiao_shi_half_hour",
+    "source": "等半个小时。",
+    "target": "Wait half an hour.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "half_san_ge_ban_xiao_shi",
+    "source": "需要三个半小时。",
+    "target": "It takes 3.5 hours.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "half_liang_tian_ban",
+    "source": "生产周期两天半。",
+    "target": "Production takes two and a half days.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "half_price_ban_jia_50_pct",
+    "source": "样品半价。",
+    "target": "Samples are 50% off.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "half_price_ban_jia_en",
+    "source": "样品半价。",
+    "target": "Samples are half price.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "scale_yi_dian_er_yi_120m",
+    "source": "一点二亿",
+    "target": "120 million",
+    "expect_mismatch": false
+  },
+  {
+    "name": "scale_liang_dian_wu_wan_kuai",
+    "source": "两点五万块",
+    "target": "25,000 yuan",
+    "expect_mismatch": false
+  },
+  {
+    "name": "scale_san_dian_wu_qian_wan",
+    "source": "三点五千万",
+    "target": "35 million",
+    "expect_mismatch": false
+  },
+  {
+    "name": "scale_yi_dian_wu_bai_wan_usd",
+    "source": "一点五百万美元",
+    "target": "$1.5 million",
+    "expect_mismatch": false
+  },
+  {
+    "name": "scale_yi_wan_yi_shorthand",
+    "source": "一万一",
+    "target": "11,000",
+    "expect_mismatch": false
+  },
+  {
+    "name": "scale_liang_wan_yi_qian_wu_bai",
+    "source": "两万一千五百元",
+    "target": "21,500 yuan",
+    "expect_mismatch": false
+  },
+  {
+    "name": "scale_shi_wan_kuai",
+    "source": "十万块",
+    "target": "100,000 yuan",
+    "expect_mismatch": false
+  },
+  {
+    "name": "scale_ling_dian_wu_wan",
+    "source": "零点五万",
+    "target": "5,000",
+    "expect_mismatch": false
+  },
+  {
+    "name": "cheng_san_cheng_ding_jin_qi_cheng_wei_kuan",
+    "source": "定金三成，尾款七成。",
+    "target": "30% deposit and 70% balance.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "cheng_role_swap_mismatch",
+    "source": "定金三成，尾款七成。",
+    "target": "70% deposit and 30% balance.",
+    "expect_mismatch": true
+  },
+  {
+    "name": "cheng_ba_cheng_80_pct",
+    "source": "至少八成把握。",
+    "target": "At least 80% sure.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "cheng_san_cheng_vs_3_pct_mismatch",
+    "source": "先付三成。",
+    "target": "Pay 3% first.",
+    "expect_mismatch": true,
+    "expect_missing": ["30%"],
+    "expect_extra": ["3%"]
+  },
+  {
+    "name": "cheng_san_cheng_wu_35_pct",
+    "source": "涨了三成五。",
+    "target": "Increased by 35%.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "cheng_liang_cheng_ban_25_pct",
+    "source": "让利两成半。",
+    "target": "Discounted by 25%.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "clock_shi_yi_dian_11_oclock",
+    "source": "明天十一点开会。",
+    "target": "Meeting at 11 o'clock tomorrow.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "clock_xia_wu_san_dian_3_pm",
+    "source": "下午三点发货。",
+    "target": "Ship at 3 pm.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "clock_xia_wu_san_dian_vs_3_am_mismatch",
+    "source": "下午三点发货。",
+    "target": "Ship at 3 am.",
+    "expect_mismatch": true,
+    "expect_missing": ["15:00"],
+    "expect_extra": ["3:00"]
+  },
+  {
+    "name": "clock_shang_wu_jiu_dian_9_am",
+    "source": "上午九点见。",
+    "target": "Meet at 9:00 AM.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "clock_wan_shang_ba_dian_8_pm",
+    "source": "晚上八点联系。",
+    "target": "Contact at 8 pm.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "clock_shi_yi_dian_yi_ke_11_15",
+    "source": "十一点一刻开始。",
+    "target": "Starts at 11:15.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "clock_liang_dian_shi_fen_2_10",
+    "source": "两点十分到达。",
+    "target": "Arrives at 2:10.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "clock_zhong_wu_shi_er_dian_12_pm",
+    "source": "中午十二点前确认。",
+    "target": "Confirm before 12:00 PM.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "clock_xia_wu_yi_dian_1_pm",
+    "source": "下午一点打电话。",
+    "target": "Call at 1 pm.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "clock_xia_wu_yi_dian_ban_vs_1_30_am_mismatch",
+    "source": "下午一点半",
+    "target": "1:30 am",
+    "expect_mismatch": true,
+    "expect_missing": ["13:30"],
+    "expect_extra": ["1:30"]
+  },
+  {
+    "name": "idiom_pian_yi_yi_dian_dian",
+    "source": "能便宜一点点吗？",
+    "target": "Can it be a tiny bit cheaper?",
+    "expect_mismatch": false
+  },
+  {
+    "name": "idiom_deng_yi_hui_kan_yi_xia",
+    "source": "请稍等一会儿，我们看一下。",
+    "target": "Please wait a moment, let us take a look.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "idiom_yi_zhi_yi_yang_yi_ban",
+    "source": "我们一直都是一个一般标准，品质一样。",
+    "target": "We always follow a general standard with the same quality.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "idiom_wan_yi_yan_wu",
+    "source": "万一明天延误怎么办？",
+    "target": "What if there is a delay tomorrow?",
+    "expect_mismatch": false
+  },
+  {
+    "name": "idiom_shi_fen_man_yi",
+    "source": "我们对品质十分满意。",
+    "target": "We are very satisfied with the quality.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "idiom_verb_redup_he_yi_he_suan_yi_suan",
+    "source": "请再核一核、算一算价格。",
+    "target": "Please double-check and calculate the price again.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "idiom_yi_zhi_consistent",
+    "source": "颜色和样品保持一致。",
+    "target": "The color remains consistent with the sample.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "idiom_tong_yi_500",
+    "source": "我们统一发500件。",
+    "target": "We will ship 500 pieces together.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "idiom_yi_tian_duo_shao_qian",
+    "source": "一天多少钱？",
+    "target": "How much is it per day?",
+    "expect_mismatch": false
+  },
+  {
+    "name": "idiom_yi_tian_matches_1_day",
+    "source": "交货需要一天。",
+    "target": "Delivery takes 1 day.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "idiom_yi_tian_catches_3_days",
+    "source": "交货需要一天。",
+    "target": "Delivery takes 3 days.",
+    "expect_mismatch": true,
+    "expect_extra": ["3 day"]
+  },
+  {
+    "name": "idiom_deng_le_ban_tian",
+    "source": "等了半天都没回复。",
+    "target": "Waited a long time with no reply.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "ordinal_di_yi_pi_500_first",
+    "source": "第一批先发500件。",
+    "target": "The first batch ships 500 pieces first.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "ordinal_di_er_ge_second",
+    "source": "第二个款式多少钱？",
+    "target": "How much is the second model?",
+    "expect_mismatch": false
+  },
+  {
+    "name": "ordinal_di_yi_vs_second_mismatch",
+    "source": "第一个样品",
+    "target": "The second sample",
+    "expect_mismatch": true,
+    "expect_missing": ["1st"],
+    "expect_extra": ["2nd"]
+  },
+  {
+    "name": "ordinal_di_er_vs_first_mismatch",
+    "source": "第二个样品",
+    "target": "The first sample",
+    "expect_mismatch": true,
+    "expect_missing": ["2nd"]
+  },
+  {
+    "name": "ordinal_di_san_bu_third",
+    "source": "第三步再确认尾款。",
+    "target": "Confirm the balance in the third step.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "ordinal_wait_a_second_not_2nd",
+    "source": "请等一下。",
+    "target": "Please wait a second.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "non_clock_liang_dian_yi_jian",
+    "source": "我有两点意见。",
+    "target": "I have 2 suggestions.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "jin_vs_kg_conversion_ok",
+    "source": "一箱重两斤。",
+    "target": "One box weighs 1 kg.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "jin_vs_kg_wrong_2kg_mismatch",
+    "source": "一箱重两斤。",
+    "target": "One box weighs 2 kg.",
+    "expect_mismatch": true,
+    "expect_missing": ["2 jin"],
+    "expect_extra": ["2 kg"]
+  },
+  {
+    "name": "cheng_suffix_role_swap_mismatch",
+    "source": "三成定金，七成尾款。",
+    "target": "70% deposit and 30% balance.",
+    "expect_mismatch": true
+  },
+  {
+    "name": "shop_arabic_600_kuai_yi_ge",
+    "source": "600块一个",
+    "target": "600 each",
+    "expect_mismatch": false
+  },
+  {
+    "name": "decimal_yi_dian_wu_kg",
+    "source": "重量一点五公斤。",
+    "target": "Weight is 1.5 kg.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "both_matches_liang_ge_ok",
+    "source": "Can we try both?",
+    "target": "我们可以两个都试试吗？",
+    "expect_mismatch": false
+  },
+  {
+    "name": "both_matches_shuang_fang_ok",
+    "source": "Both sides agree to this schedule.",
+    "target": "双方同意这个时间表。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "both_without_explicit_two_in_zh_ok",
+    "source": "We both agree.",
+    "target": "我们都同意。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "both_vs_three_still_mismatch",
+    "source": "Both boxes are ready.",
+    "target": "三个箱子准备好了。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "digit_list_real_call_t28",
+    "source": "那个这个一二三四",
+    "target": "That one, this one. One, two, three, four.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "digit_list_real_call_t31",
+    "source": "五六七八",
+    "target": "Five, six, seven, eight.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "digit_list_cn_commas",
+    "source": "一、二、三、四",
+    "target": "One, two, three, four.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "digit_list_arabic_commas",
+    "source": "一二三四",
+    "target": "1, 2, 3, 4",
+    "expect_mismatch": false
+  },
+  {
+    "name": "digit_list_wrong_last_digit",
+    "source": "五六七八",
+    "target": "Five, six, seven, nine.",
+    "expect_mismatch": true,
+    "expect_missing": [
+      "5678"
+    ],
+    "expect_extra": [
+      "5679"
+    ]
+  },
+  {
+    "name": "digit_run_room_number",
+    "source": "房间号是三零五",
+    "target": "The room number is three zero five.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "two_numbers_with_comma_not_summed",
+    "source": "我要五个，六个也行",
+    "target": "I want five, six is fine too.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "two_and_three_not_summed",
+    "source": "两个和三个",
+    "target": "two and three",
+    "expect_mismatch": false
+  },
+  {
+    "name": "number_does_not_cross_sentence_end",
+    "source": "I paid 5 U.S. dollars. Two boxes came.",
+    "target": "我付了5美元。来了两箱。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "digit_list_before_thousand",
+    "source": "一、二、三千美元",
+    "target": "one, two, three thousand dollars",
+    "expect_mismatch": false
+  },
+  {
+    "name": "digit_list_before_hundred",
+    "source": "我要五、六、七百元。",
+    "target": "I want five, six, seven hundred yuan.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "digit_list_before_thousand_wrong_amount",
+    "source": "一、二、四千美元",
+    "target": "one, two, three thousand dollars",
+    "expect_mismatch": true,
+    "expect_missing": [
+      "4000 USD"
+    ],
+    "expect_extra": [
+      "3000 USD"
+    ]
+  },
+  {
+    "name": "digit_run_with_decimal",
+    "source": "一二点五",
+    "target": "one two point five",
+    "expect_mismatch": false
+  },
+  {
+    "name": "digit_run_with_decimal_wrong",
+    "source": "一二点五",
+    "target": "one two point six",
+    "expect_mismatch": true,
+    "expect_missing": [
+      "12.5"
+    ],
+    "expect_extra": [
+      "12.6"
+    ]
+  },
+  {
+    "name": "arabic_list_before_hundred",
+    "source": "我要5、6、7百。",
+    "target": "I want 5, 6, 7 hundred.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "digit_list_before_point",
+    "source": "一、二、三点五",
+    "target": "one, two, three point five",
+    "expect_mismatch": false
+  },
+  {
+    "name": "digit_pair_before_thousand",
+    "source": "four five thousand yuan",
+    "target": "4，5000元",
+    "expect_mismatch": false
+  },
+  {
+    "name": "digit_run_before_thousand",
+    "source": "one two three four thousand",
+    "target": "123，4000",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex35_correction_reversed_mismatch",
+    "source": "It is 50, not 15.",
+    "target": "是15，不是50。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "codex35_correction_preserved_same_order",
+    "source": "It is 50, not 15.",
+    "target": "是50，不是15。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex35_correction_preserved_legit_word_order_swap",
+    "source": "It is 50, not 15.",
+    "target": "不是15，是50。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex35_correction_negation_dropped_mismatch",
+    "source": "It is 50, not 15.",
+    "target": "是50，15。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "codex35_correction_words_reversed_mismatch",
+    "source": "The price is fifty, not fifteen.",
+    "target": "价格是15，不是50。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "codex35_transition_from_to_reversed_mismatch",
+    "source": "The price went from 15 to 50 yuan.",
+    "target": "价格从50元变成15元。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "codex35_transition_from_to_preserved",
+    "source": "The price went from 15 to 50 yuan.",
+    "target": "价格从15元变成50元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex35_transition_to_from_reversed_clause_preserved",
+    "source": "The price dropped to 15 from 50 yuan.",
+    "target": "价格从50元降到15元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex35_transition_changed_verb_reversed_mismatch",
+    "source": "We changed 15 to 50 yuan.",
+    "target": "我们把50元改成了15元。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "codex35_sequence_rooms_reversed_mismatch",
+    "source": "Room 512, then room 215.",
+    "target": "先去215号房间，再去512号房间。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "codex35_sequence_rooms_preserved",
+    "source": "Room 512, then room 215.",
+    "target": "先去512号房间，再去215号房间。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex35_sequence_rooms_ranhou_reversed_mismatch",
+    "source": "Room 512, then room 215.",
+    "target": "215号房间，然后512号房间。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "codex35_legit_clause_reorder_without_roles",
+    "source": "Pay 50 yuan for 15 boxes.",
+    "target": "15箱付50元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "codex35_legit_date_amount_reorder_without_roles",
+    "source": "On December 3, pay 200 yuan.",
+    "target": "支付200元，日期12月3日。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_1a_gaicheng_reversed",
+    "source": "Change 15 to 50.",
+    "target": "50改成15。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_1a_gaicheng_preserved",
+    "source": "Change 15 to 50.",
+    "target": "15改成50。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37_1a_jiangdao_reversed",
+    "source": "The price went from 15 to 50 yuan.",
+    "target": "价格50元降到15元。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_1a_zhangdao_preserved",
+    "source": "The price went from 15 to 50 yuan.",
+    "target": "价格15元涨到50元。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37_1a_huancheng_reversed",
+    "source": "Change it from 3 to 5.",
+    "target": "5换成3。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_1a_tiaodao_reversed",
+    "source": "Raise it from 10 to 20.",
+    "target": "20调到10。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_1a_shengdao_preserved",
+    "source": "Raise it from 10 to 20.",
+    "target": "10升到20。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37_1a_bianwei_reversed",
+    "source": "The rate changed from 3% to 5%.",
+    "target": "利率5%变为3%。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_1a_bianwei_preserved",
+    "source": "The rate changed from 3% to 5%.",
+    "target": "利率3%变为5%。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37_1a_gaiwei_reversed",
+    "source": "Change 15 to 50.",
+    "target": "50改为15。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_1a_bare_dao_range_not_a_transition",
+    "source": "10 to 12 boxes",
+    "target": "10到12箱",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37_1b_shibushi_question",
+    "source": "Is it 50 yuan?",
+    "target": "是不是50元？",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_1b_yaobuyao_question",
+    "source": "Do you need 3 boxes?",
+    "target": "要不要3箱？",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_1b_duibudui_question",
+    "source": "50 yuan, right?",
+    "target": "50元对不对？",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_1b_youmeiyou_question",
+    "source": "Do you have 3 boxes?",
+    "target": "有没有3箱？",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_1b_xingbuxing_question",
+    "source": "Is 50 OK?",
+    "target": "50行不行？",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_1b_bie_command",
+    "source": "Don't pay 50.",
+    "target": "别付50。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_1b_buyao_command",
+    "source": "Don't pay 50.",
+    "target": "不要付50。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_1b_buyong_command",
+    "source": "No need to pay 50.",
+    "target": "不用付50。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_1b_real_negation_kept",
+    "source": "It is not 50.",
+    "target": "不是50。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_1b_real_negation_dropped_mismatch",
+    "source": "It is not 50.",
+    "target": "是50。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_1c_ordinal_sequence_preserved",
+    "source": "Batch 2, then batch 3.",
+    "target": "先第二批，再第三批。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37_1c_ordinal_negated",
+    "source": "Not batch 2.",
+    "target": "不是第二批。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_1c_ordinal_sequence_reversed",
+    "source": "Batch 2, then batch 3.",
+    "target": "先第三批，再第二批。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_1_rooms_unmarked_reversed_unresolved",
+    "source": "Room 512, then room 215.",
+    "target": "215号房间，512号房间。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37_1_rooms_unmarked_same_order_unresolved",
+    "source": "Room 512, then room 215.",
+    "target": "512号房间，215号房间。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37_1_rooms_marked_resolved",
+    "source": "Room 512, then room 215.",
+    "target": "先去512号房间，再去215号房间。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37_1_no_roles_either_side_resolved",
+    "source": "Pay 50 yuan for 15 boxes.",
+    "target": "15箱付50元。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37_1_correction_reordered_resolved",
+    "source": "It is 50, not 15.",
+    "target": "不是15，是50。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37_1_deposit_balance_roles_kept_resolved",
+    "source": "Deposit 30%, balance 70%.",
+    "target": "定金30%，尾款70%。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37_1_deposit_balance_roles_lost_unresolved",
+    "source": "Deposit 30%, balance 70%.",
+    "target": "30%和70%。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37_1_single_figure_role_lost_resolved",
+    "source": "The deposit is 500 yuan.",
+    "target": "500元。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37_n07_no_more_than_vs_over",
+    "source": "No more than 500 units.",
+    "target": "超过五百个。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_n07_no_more_than_vs_buchaoguo",
+    "source": "No more than 500 units.",
+    "target": "不超过五百个。",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["<=500"]
+  },
+  {
+    "name": "v37_n07_not_more_than_vs_buduoyu",
+    "source": "Not more than 500 units.",
+    "target": "不多于五百个。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n07_no_fewer_than_vs_shaoyu",
+    "source": "No fewer than 1,000 pieces.",
+    "target": "少于一千件。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_n07_no_fewer_than_vs_bushaoyu",
+    "source": "No fewer than 1,000 pieces.",
+    "target": "不少于一千件。",
+    "expect_mismatch": false,
+    "expect_source_numbers": [">=1000"]
+  },
+  {
+    "name": "v37_n07_not_less_than_vs_bushaoyu",
+    "source": "Not less than 1,000 pieces.",
+    "target": "不少于一千件。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n07_not_over_pct",
+    "source": "Not over 2%.",
+    "target": "不超过百分之二。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n07_no_more_than_pct_vs_over",
+    "source": "No more than 2%.",
+    "target": "超过百分之二。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_n07_not_under_pct",
+    "source": "Not under 30%.",
+    "target": "不低于百分之三十。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n07_at_most_vs_zhiduo",
+    "source": "At most 500.",
+    "target": "至多五百。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n07_at_most_vs_zhishao",
+    "source": "At most 500.",
+    "target": "至少五百。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_n07_at_least_vs_buxiaoyu",
+    "source": "At least 30%.",
+    "target": "不小于百分之三十。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n07_less_than_vs_buxiaoyu",
+    "source": "Less than 30%.",
+    "target": "不小于百分之三十。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_n07_more_than_vs_budayu",
+    "source": "More than 500.",
+    "target": "不大于五百。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_n07_at_most_vs_budayu",
+    "source": "At most 500.",
+    "target": "不大于五百。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n07_more_than_vs_buduoyu",
+    "source": "More than 500.",
+    "target": "不多于五百个。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_n07_pass_rate_reversed",
+    "source": "合格率不小于百分之九十五",
+    "target": "pass rate less than 95%",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_n07_words_no_more_than",
+    "source": "no more than five hundred units",
+    "target": "不超过五百个",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n08_5k_vs_5_dollars",
+    "source": "It costs $5k.",
+    "target": "要五美元。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_n08_5k_vs_5000_dollars",
+    "source": "It costs $5k.",
+    "target": "要五千美元。",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["5000 USD"]
+  },
+  {
+    "name": "v37_n08_1_2M_vs_1_2_dollars",
+    "source": "It is $1.2M.",
+    "target": "是1.2美元。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_n08_1_2M_vs_120wan_dollars",
+    "source": "It is $1.2M.",
+    "target": "是120万美元。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37_n08_250K_vs_250_yuan",
+    "source": "About 250K.",
+    "target": "大约250元。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_n08_250K_vs_25wan",
+    "source": "About 250K.",
+    "target": "大约25万。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37_n08_3mil_vs_3_dollars",
+    "source": "3 mil dollars",
+    "target": "3美元",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_n08_3mil_vs_300wan_dollars",
+    "source": "3 mil dollars",
+    "target": "300万美元",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37_n08_2bn_vs_2_dollars",
+    "source": "2bn dollars",
+    "target": "2美元",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_n08_2bn_vs_20yi_dollars",
+    "source": "2bn dollars",
+    "target": "20亿美元",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37_n08_grand_vs_5000",
+    "source": "5 grand",
+    "target": "五千",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37_n08_grand_vs_5",
+    "source": "5 grand",
+    "target": "五",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_n08_bare_m_stays_metres",
+    "source": "The rope is 1.5m.",
+    "target": "绳子是1.5米。",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["1.5 m"]
+  },
+  {
+    "name": "v37_n08_capital_M_vs_metres_unresolved",
+    "source": "The rope is 1.5M.",
+    "target": "绳子是1.5米。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37_n08_capital_M_vs_million_unresolved",
+    "source": "It is 1.5M.",
+    "target": "是150万。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37_n08_capital_M_vs_plain_mismatch",
+    "source": "It is 1.5M.",
+    "target": "是1.5。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_n08_5kg_untouched",
+    "source": "5kg",
+    "target": "5公斤",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37_n09_sansi_ge_vs_three_or_four",
+    "source": "三四个人",
+    "target": "Three or four people",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["3", "4"]
+  },
+  {
+    "name": "v37_n09_sansi_ge_vs_34",
+    "source": "三四个人",
+    "target": "About 34 people",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_n09_liangsan_qian_vs_range",
+    "source": "两三千块",
+    "target": "2,000 to 3,000 yuan",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["2000", "3000 CNY"]
+  },
+  {
+    "name": "v37_n09_liangsan_qian_vs_3000",
+    "source": "两三千块",
+    "target": "3,000 yuan",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_n09_qiba_bai_vs_range",
+    "source": "七八百块",
+    "target": "700 to 800 yuan",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37_n09_qiba_bai_vs_800",
+    "source": "七八百",
+    "target": "800",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_n09_sanwu_tian_vs_range",
+    "source": "三五天",
+    "target": "three to five days",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37_n09_yiliang_tian_vs_one_or_two",
+    "source": "一两天",
+    "target": "one or two days",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37_n09_literal_digit_run_stays",
+    "source": "一三八一二三四",
+    "target": "1381234",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["1381234"]
+  },
+  {
+    "name": "v37_n09_literal_pair_no_classifier_stays",
+    "source": "三四号房间",
+    "target": "Room 34",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37_n21_yinian_soft",
+    "source": "一年",
+    "target": "a year",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n21_yizhou_soft",
+    "source": "一周",
+    "target": "a week",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n21_yijia_soft",
+    "source": "一家公司",
+    "target": "one company",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n21_yibei_soft",
+    "source": "翻了一倍",
+    "target": "doubled",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n21_yishou_soft",
+    "source": "一手货",
+    "target": "first-hand goods",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n21_yike_soft",
+    "source": "一刻钟",
+    "target": "a quarter of an hour",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n21_yiban_soft",
+    "source": "一半的定金",
+    "target": "half the deposit",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n21_yiban_vs_50pct",
+    "source": "一半的定金",
+    "target": "50% of the deposit",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n21_two_years_still_flagged",
+    "source": "一年",
+    "target": "two years",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_n21_baifenzhibai",
+    "source": "百分之百的定金",
+    "target": "100% deposit",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["100%"]
+  },
+  {
+    "name": "v37_n21_baifenbai",
+    "source": "百分百的定金",
+    "target": "100% deposit",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n21_baifenbai_vs_50pct",
+    "source": "百分百的定金",
+    "target": "50% deposit",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_n43_fullwidth_digits_price",
+    "source": "价格１２３元",
+    "target": "The price is 123 yuan.",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["123 CNY"]
+  },
+  {
+    "name": "v37_n43_fullwidth_digits_50",
+    "source": "５０元",
+    "target": "50 yuan",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n43_fullwidth_digits_mismatch",
+    "source": "５０元",
+    "target": "15 yuan",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_n43_fullwidth_colon_time",
+    "source": "１０：３０",
+    "target": "10:30",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["10:30"]
+  },
+  {
+    "name": "v37_n43_fullwidth_percent",
+    "source": "５０％",
+    "target": "50%",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n43_fullwidth_dollar",
+    "source": "＄５０",
+    "target": "$50",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n43_fullwidth_thousand_comma",
+    "source": "１，０００元",
+    "target": "1,000 yuan",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n43_fullwidth_decimal_point",
+    "source": "１２．５公斤",
+    "target": "12.5 kg",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n43_cjk_comma_between_ascii_digits_stays_separator",
+    "source": "50，100件",
+    "target": "50 and 100 pieces",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n18_wanshang_12_vs_12pm",
+    "source": "晚上十二点",
+    "target": "12 PM",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_n18_wanshang_12_vs_12am",
+    "source": "晚上十二点",
+    "target": "12 AM",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["0:00"]
+  },
+  {
+    "name": "v37_n18_banye_12_vs_12am",
+    "source": "半夜十二点",
+    "target": "12 am",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n18_lingchen_0",
+    "source": "凌晨零点",
+    "target": "0:00",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n18_zhongwu_12_still_noon",
+    "source": "中午十二点",
+    "target": "12 PM",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n19_yimiba",
+    "source": "一米八",
+    "target": "1.8 m",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["1.8 m"]
+  },
+  {
+    "name": "v37_n19_liangmiwu",
+    "source": "两米五",
+    "target": "2.5 meters",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n19_1mi8",
+    "source": "1米8",
+    "target": "1.8 m",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n19_2wan5",
+    "source": "2万5",
+    "target": "25,000",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["25000"]
+  },
+  {
+    "name": "v37_n19_3qian5",
+    "source": "3千5",
+    "target": "3,500",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n19_1wan2qian",
+    "source": "1万2千",
+    "target": "12,000",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["12000"]
+  },
+  {
+    "name": "v37_n19_2wan5_vs_20005",
+    "source": "2万5",
+    "target": "20,005",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_n19_shidian_sanshi",
+    "source": "十点三十",
+    "target": "10:30",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["10:30"]
+  },
+  {
+    "name": "v37_n19_shidian_sanshifen",
+    "source": "十点三十分",
+    "target": "10:30",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n19_sandian_sishi",
+    "source": "三点四十",
+    "target": "3:40",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n19_sandian_wu_stays_decimal",
+    "source": "三点五",
+    "target": "3.5",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n19_jiukuaijiu_baoyou",
+    "source": "九块九包邮",
+    "target": "9.9 yuan with free shipping",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["9.9 CNY"]
+  },
+  {
+    "name": "v37_n19_wukuai_yibao_per_pack",
+    "source": "五块一包",
+    "target": "5 yuan per pack",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n20_two_kilos",
+    "source": "Two kilos",
+    "target": "两公斤",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n20_2_kilos",
+    "source": "2 kilos",
+    "target": "两公斤",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n20_a_dozen",
+    "source": "A dozen samples",
+    "target": "十二个样品",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n20_two_dozen_vs_two",
+    "source": "two dozen",
+    "target": "两个",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_n20_a_dozen_vs_yida",
+    "source": "a dozen",
+    "target": "一打",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n20_day_month",
+    "source": "3 December",
+    "target": "12月3号",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["12/3"]
+  },
+  {
+    "name": "v37_n20_the_3rd_of_december",
+    "source": "the 3rd of December",
+    "target": "12月3号",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n20_the_third_of_december",
+    "source": "the third of December",
+    "target": "12月3号",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n20_in_may",
+    "source": "in May",
+    "target": "五月",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["M5"]
+  },
+  {
+    "name": "v37_n20_may_verb_not_month",
+    "source": "We may need 5 boxes.",
+    "target": "我们可能需要5箱。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37_n20_one_fifty_vs_50",
+    "source": "It's one fifty.",
+    "target": "是五十。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37_n20_one_fifty_vs_150_unresolved",
+    "source": "It's one fifty.",
+    "target": "一百五。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37_n20_four_fifty_vs_4_5_unresolved",
+    "source": "four fifty",
+    "target": "四块五",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37_n20_nineteen_ninety_nine_unresolved",
+    "source": "nineteen ninety-nine",
+    "target": "19.99",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37b_neg_bie_dropped_mismatch",
+    "source": "别付50。",
+    "target": "Pay 50.",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_neg_buyao_dropped_mismatch",
+    "source": "不要付50块。",
+    "target": "Pay 50 yuan.",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_neg_buyong_dropped_mismatch",
+    "source": "不用付50。",
+    "target": "You need to pay 50.",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_neg_buyao_figure_dropped_mismatch",
+    "source": "不要50，要15。",
+    "target": "I want 50, and 15.",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_neg_buyao_vs_not",
+    "source": "不要50，要15。",
+    "target": "Not 50, I want 15.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_neg_buyong_vs_not",
+    "source": "Not 50, just 30 is enough.",
+    "target": "不用50，30就够了。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_neg_bie_vs_rather_than",
+    "source": "Rather than 50, give me 15.",
+    "target": "别给50，给15。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_neg_buyao_vs_dont_want",
+    "source": "不要50，要15。",
+    "target": "I don't want 50, I want 15.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_neg_buyao_ge_vs_not",
+    "source": "Not 50, I want 60.",
+    "target": "不要50个，要60个。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_neg_dont_want_vs_buyao_ge",
+    "source": "I don't want 50, I want 60.",
+    "target": "不要50个，要60个。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_neg_dont_need_to_vs_buxuyao",
+    "source": "You don't need to pay 50.",
+    "target": "你不需要付50。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_neg_dont_pay_vs_bufu",
+    "source": "I don't pay 50.",
+    "target": "我不付50。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_neg_didnt_pay_vs_meifu",
+    "source": "我没付50。",
+    "target": "I didn't pay 50.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_neg_dont_pay_dropped_mismatch",
+    "source": "Don't pay 50.",
+    "target": "付50。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_neg_yongbuyong_question",
+    "source": "Do I need to pay 50?",
+    "target": "用不用付50？",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_neg_fenbie_not_negation",
+    "source": "分别是50和60元。",
+    "target": "50 and 60 yuan respectively.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_neg_tebie_not_negation",
+    "source": "特别是50元的。",
+    "target": "Especially the 50 yuan one.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_neg_danshi_bushi",
+    "source": "But it's not 50 yuan.",
+    "target": "但是不是50元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_neg_keshi_bushi",
+    "source": "But it's not 50 yuan.",
+    "target": "可是不是50元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_neg_yaoshi_bushi",
+    "source": "If it's not 50, forget it.",
+    "target": "要是不是50，就算了。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_neg_zhishi_bushi",
+    "source": "It's just not 50.",
+    "target": "只是不是50。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_neg_danshi_bushi_dropped_mismatch",
+    "source": "但是不是50元。",
+    "target": "But it's 50 yuan.",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_neg_danshi_bushi_correction",
+    "source": "But it is not 50 yuan, it is 60 yuan.",
+    "target": "但是不是50块，是60块。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_neg_keshi_bushi_correction",
+    "source": "It is not 50, it is 60.",
+    "target": "可是不是50，是60。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_neg_haishi_bushi_question",
+    "source": "Is the price still 50?",
+    "target": "价格还是不是50？",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_n20_twenty_foot_split",
+    "source": "I need two twenty-foot containers.",
+    "target": "我需要两个20尺的集装箱。",
+    "expect_mismatch": false,
+    "expect_unresolved": true,
+    "expect_source_numbers": ["2", "20"]
+  },
+  {
+    "name": "v37b_n20_forty_foot_split",
+    "source": "two forty-foot containers",
+    "target": "两个40尺柜",
+    "expect_mismatch": false,
+    "expect_unresolved": true,
+    "expect_source_numbers": ["2", "40"]
+  },
+  {
+    "name": "v37b_n20_seven_eleven_split_unresolved",
+    "source": "seven eleven",
+    "target": "7-11便利店",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37b_n20_one_fifty_split_unresolved",
+    "source": "It's one fifty.",
+    "target": "1个，50个。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37b_n20_one_fifty_vs_50_still_mismatch",
+    "source": "It's one fifty.",
+    "target": "五十。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_n19_mi_san_kuai",
+    "source": "3 yuan per metre",
+    "target": "一米三块钱",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_n19_liangmiwu_gen_extract",
+    "source": "两米五根",
+    "target": "2 m, 5 pieces",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["2 m", "5"]
+  },
+  {
+    "name": "v37b_n19_100mi_5ci_extract",
+    "source": "跑100米5次",
+    "target": "ran 100 m 5 times",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["100 m", "5"]
+  },
+  {
+    "name": "v37b_1_change_boxes_to_boxes",
+    "source": "Change 3 boxes to 5 boxes.",
+    "target": "3箱改成5箱。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37b_1_change_boxes_reversed_mismatch",
+    "source": "Change 3 boxes to 5 boxes.",
+    "target": "5箱改成3箱。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_1_became",
+    "source": "15 became 50.",
+    "target": "15变成50。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37b_1_went_up_to",
+    "source": "15 went up to 50.",
+    "target": "15涨到50。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37b_1_went_up_to_reversed_mismatch",
+    "source": "15 went up to 50.",
+    "target": "50涨到15。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_1_from_to_vs_bare_range",
+    "source": "From 10 to 12 boxes.",
+    "target": "10到12箱。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37b_1_bare_range_vs_cong_dao",
+    "source": "10 to 12 boxes",
+    "target": "从10到12箱",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37b_n08_over_1_5M_vs_below_mismatch",
+    "source": "over 1.5M",
+    "target": "1.5米以下",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_n20_more_than_one_fifty_vs_below_mismatch",
+    "source": "more than one fifty",
+    "target": "一百五以下",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_n20_no_more_than_one_fifty_vs_at_most",
+    "source": "no more than one fifty",
+    "target": "最多一百五",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37b_n09_sansi_nian",
+    "source": "three or four years",
+    "target": "三四年",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_n09_liangsan_zhou",
+    "source": "two or three weeks",
+    "target": "两三周",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_n09_qiba_sui",
+    "source": "seven or eight years old",
+    "target": "七八岁",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_n08_spaced_M_dollar",
+    "source": "$1.5 M",
+    "target": "一百五十万美元",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_n08_spaced_M_usd",
+    "source": "USD 1.5 M",
+    "target": "一百五十万美元",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_n08_negative_M_extract",
+    "source": "-1.5M",
+    "target": "-1,500,000",
+    "expect_mismatch": false,
+    "expect_unresolved": true,
+    "expect_source_numbers": ["-1.5M?"]
+  },
+  {
+    "name": "v37b_n08_spaced_m_no_currency_still_metres",
+    "source": "5 m",
+    "target": "5米",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_n20_three_and_a_half_dozen",
+    "source": "three and a half dozen",
+    "target": "三打半",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["42"]
+  },
+  {
+    "name": "v37b_neg_do_not_need_vs_buxuyao",
+    "source": "We do not need 50 boxes.",
+    "target": "我们不需要50箱。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_neg_xubuxuyao_question",
+    "source": "Do we need 50 boxes?",
+    "target": "需不需要50箱？",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_v2_swap_count_first",
+    "source": "We need twenty boxes at fifty yuan per box.",
+    "target": "我们要五十箱，每箱二十元。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_num_v2_swap_price_first",
+    "source": "We need twenty boxes at fifty yuan per box.",
+    "target": "每箱二十元，我们要五十箱。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_num_v2_correct_count_first",
+    "source": "We need twenty boxes at fifty yuan per box.",
+    "target": "我们要二十箱，每箱五十元。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37b_num_v2_correct_price_first",
+    "source": "We need twenty boxes at fifty yuan per box.",
+    "target": "每箱五十元，我们要二十箱。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37b_num_v2_zh_en_swap_count_first",
+    "source": "我们要二十箱，每箱五十元。",
+    "target": "We need fifty boxes at twenty yuan per box.",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_num_v2_zh_en_swap_price_first",
+    "source": "每箱五十元，我们要二十箱。",
+    "target": "We need fifty boxes at twenty yuan each.",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_num_v2_zh_en_correct_count_first",
+    "source": "我们要二十箱，每箱五十元。",
+    "target": "We need twenty boxes at fifty yuan per box.",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37b_num_v2_zh_en_correct_price_first",
+    "source": "每箱五十元，我们要二十箱。",
+    "target": "We need twenty boxes at fifty yuan each.",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37b_num_v2_at_fifty_each_swap",
+    "source": "We need twenty boxes at fifty each.",
+    "target": "我们要五十箱，每箱二十元。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_num_v2_at_fifty_each_correct",
+    "source": "We need twenty boxes at fifty each.",
+    "target": "我们要二十箱，每箱五十元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_v2_digits_swap",
+    "source": "We need 20 boxes at 50 yuan per box.",
+    "target": "我们要50箱，每箱20元。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_num_v2_digits_correct",
+    "source": "We need 20 boxes at 50 yuan per box.",
+    "target": "我们要20箱，每箱50元。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37b_num_v2_usd_pieces_swap",
+    "source": "20 pieces at $50 each.",
+    "target": "50件，每件20美元。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_num_v2_usd_pieces_correct",
+    "source": "20 pieces at $50 each.",
+    "target": "20件，每件50美元。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37b_num_v2_usd_units_swap",
+    "source": "20 units at $50 each.",
+    "target": "我们要50个，每个20美元。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_num_v2_usd_units_correct",
+    "source": "20 units at $50 each.",
+    "target": "我们要20个，每个50美元。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37b_num_v2_kuai_swap",
+    "source": "We need twenty boxes at fifty yuan per box.",
+    "target": "我们要五十箱，二十块一箱。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_num_v2_kuai_correct",
+    "source": "We need twenty boxes at fifty yuan per box.",
+    "target": "我们要二十箱，五十块一箱。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37b_num_v2_dropped_yuan_swap",
+    "source": "We need twenty boxes at fifty yuan per box.",
+    "target": "我们要五十箱，每箱二十。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_num_v2_dropped_yuan_correct",
+    "source": "We need twenty boxes at fifty yuan per box.",
+    "target": "我们要二十箱，每箱五十。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_v2_ok_from_to_currency_moved",
+    "source": "The price went from 15 to 50 yuan.",
+    "target": "价格从15元涨到50。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_v2_ok_deposit_balance_currency_moved",
+    "source": "Deposit 20, balance 50 yuan.",
+    "target": "定金20元，尾款50。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_v2_ok_list_dollar_moved",
+    "source": "$200 and 300",
+    "target": "200和300美元",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_v2_ok_list_dollars_moved",
+    "source": "200 and 300 dollars",
+    "target": "$200和300",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_v2_ok_list_of_three_yuan_moved",
+    "source": "200, 300 or 400 yuan",
+    "target": "200元、300元或400",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_v2_ok_count_and_total",
+    "source": "3 boxes, total 300 yuan.",
+    "target": "3箱，一共300。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_v2_ok_count_and_total_cn",
+    "source": "3 boxes, total 300 yuan.",
+    "target": "三箱，总共三百元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_v2_ok_scale_omitted_currency",
+    "source": "15,000",
+    "target": "一点五万块",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_v5_zuiduo_neng_yong",
+    "source": "No more than 500.",
+    "target": "我们最多能用五百个。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_v5_zhishao_xuyao",
+    "source": "We need at least fifty boxes.",
+    "target": "我们至少需要五十箱。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_v5_zuiduo_zhi_neng_yong",
+    "source": "We can use no more than 500.",
+    "target": "我们最多只能用五百个。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_v5_zuiduo_keyi_fu",
+    "source": "We can pay at most 300 yuan.",
+    "target": "我们最多可以付三百元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_v5_zhishao_yao_fu_percent_deposit",
+    "source": "Pay a deposit of at least 20%.",
+    "target": "至少要付百分之二十的定金。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_v5_zuiduo_xuyao_half_hours",
+    "source": "No more than 2.5 hours.",
+    "target": "最多需要两个半小时。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_v5_opposite_limit_at_least_vs_zuiduo",
+    "source": "We need at least 500.",
+    "target": "我们最多能用五百个。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_num_v5_opposite_limit_no_more_than_vs_zhishao",
+    "source": "No more than fifty boxes.",
+    "target": "我们至少需要五十箱。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_num_v5_added_limit_zuiduo_yao",
+    "source": "We need fifty boxes.",
+    "target": "我们最多要五十箱。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_num_v5_dropped_limit_zhishao_xuyao",
+    "source": "我们至少需要五十箱。",
+    "target": "We need fifty boxes.",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_num_v5_dropped_limit_zuiduo_neng_yong",
+    "source": "我们最多能用五百个。",
+    "target": "We can use 500.",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_num_r2_kuai_glass_pieces",
+    "source": "We need 20 pieces of glass.",
+    "target": "我们要20块玻璃。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_kuai_steel_plate_pieces",
+    "source": "We need 50 pieces of steel plate.",
+    "target": "我们需要50块钢板。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_kuai_soap_words",
+    "source": "Twenty pieces of soap, please.",
+    "target": "请给我二十块肥皂。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_kuai_mei_kuai_context",
+    "source": "Order 100 pieces, 5 yuan each.",
+    "target": "订100块，每块5元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_kuai_glass_zh_to_en",
+    "source": "我们要20块玻璃。",
+    "target": "We need 20 pieces of glass.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_kuai_glass_with_price_ok",
+    "source": "We need 20 pieces of glass at 50 yuan each.",
+    "target": "我们要20块玻璃，每块50元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_kuai_glass_swap_warns",
+    "source": "We need 20 pieces of glass at 50 yuan each.",
+    "target": "我们要50块玻璃，每块20元。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_num_r2_kuai_price_swap_still_warns",
+    "source": "Twenty pieces at fifty each.",
+    "target": "五十件，每件二十块。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_num_r2_kuai_price_still_yuan",
+    "source": "It costs 20 yuan.",
+    "target": "要20块。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_up_to_vs_zuiduo_neng_yong",
+    "source": "We can use up to 500.",
+    "target": "我们最多能用五百个。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_a_maximum_of_vs_zuiduo_keyi",
+    "source": "A maximum of 500.",
+    "target": "最多可以要五百个。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_maximum_units_vs_zuiduo",
+    "source": "Maximum 500 units.",
+    "target": "最多能用五百个。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_at_most_suffix_vs_zuiduo_zhineng",
+    "source": "500 at most.",
+    "target": "最多只能给五百个。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_max_suffix_vs_zuiduo_yao",
+    "source": "500 max.",
+    "target": "最多要五百个。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_a_minimum_of_vs_zhishao_yao",
+    "source": "A minimum of 500 units.",
+    "target": "至少要五百个。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_at_least_suffix_vs_zhishao_xuyao",
+    "source": "500 at least.",
+    "target": "至少需要五百个。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_minimum_suffix_vs_zhishao_dei",
+    "source": "500 minimum.",
+    "target": "至少得订五百个。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_up_to_words_vs_zuiduo_yao",
+    "source": "Up to fifty boxes.",
+    "target": "最多要五十箱。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_up_to_two_and_a_half_hours",
+    "source": "Up to two and a half hours.",
+    "target": "最多需要两个半小时。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_no_more_than_two_and_a_half_hours",
+    "source": "No more than two and a half hours.",
+    "target": "最多需要两个半小时。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_at_most_three_and_a_half_days",
+    "source": "At most three and a half days.",
+    "target": "最多需要三天半。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_up_to_vs_zhishao_opposite_warns",
+    "source": "We can use up to 500.",
+    "target": "我们至少要五百个。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_num_r2_went_up_to_is_not_a_limit",
+    "source": "The price went up to 50 yuan.",
+    "target": "价格涨到了50元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_rose_up_to_words_is_not_a_limit",
+    "source": "It rose up to fifty.",
+    "target": "涨到了五十。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_from_up_to_is_a_range",
+    "source": "From 15 up to 50 yuan.",
+    "target": "从15元到50元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_zhishao_yao_fu_yiban_dingjin",
+    "source": "Pay at least half the deposit.",
+    "target": "至少要付一半定金。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_zhishao_yao_yiban",
+    "source": "At least half.",
+    "target": "至少要一半。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_zhishao_yao_yinian",
+    "source": "It takes at least a year.",
+    "target": "至少要一年。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_zhishao_xuyao_yitian",
+    "source": "At least a day.",
+    "target": "至少需要一天。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_zhishao_yao_yinian_vs_two_years_warns",
+    "source": "It takes at least two years.",
+    "target": "至少要一年。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_num_r2_package_tier",
+    "source": "I'll take the 500 package.",
+    "target": "我要500元的套餐。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_two_package_tiers",
+    "source": "We have a 199 package and a 299 package.",
+    "target": "我们有199元套餐和299元套餐。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_set_menu_tier",
+    "source": "The 50 set menu, please.",
+    "target": "要50元的套餐。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_bundle_tier",
+    "source": "The 99 bundle is the best deal.",
+    "target": "99元的套装最划算。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_sets_swap_still_warns",
+    "source": "We need twenty sets at fifty yuan each.",
+    "target": "我们要五十套，每套二十元。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_num_r2_nt_dollar_vs_taibi",
+    "source": "It's NT$500.",
+    "target": "要500台币。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_dollars_vs_taibi",
+    "source": "It costs 500 dollars.",
+    "target": "要500台币。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_containers_swap_warns",
+    "source": "We need twenty containers at fifty dollars each.",
+    "target": "我们要五十柜，每柜二十美元。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_num_r2_containers_ok",
+    "source": "We need twenty containers at fifty dollars each.",
+    "target": "我们要二十柜，每柜五十美元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_pallets_swap_dropped_ccy_warns",
+    "source": "We need twenty pallets at fifty dollars each.",
+    "target": "我们要五十托，每托二十。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_num_r2_equal_thirty_a_box_thirty_boxes",
+    "source": "Thirty a box, thirty boxes.",
+    "target": "每箱三十元，三十箱。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_equal_thirty_yuan_a_box",
+    "source": "Thirty yuan a box, thirty boxes.",
+    "target": "一箱三十，三十箱。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_equal_50_boxes_50_yuan",
+    "source": "50 boxes, 50 yuan per box.",
+    "target": "每箱50，50箱。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_equal_at_20_each_20_units",
+    "source": "At 20 each, 20 units.",
+    "target": "20个，每个20元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_equal_zh_to_en_20",
+    "source": "每箱20，我们要20箱。",
+    "target": "20 yuan per box, we need 20 boxes.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_equal_zh_to_en_hundred",
+    "source": "每件一百，我们要一百件。",
+    "target": "We need a hundred pieces at a hundred yuan each.",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37b_num_r2_equal_case_swap_still_warns",
+    "source": "30 boxes at 50 yuan.",
+    "target": "每箱30元，我们要50箱。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_num_r2_kuai_both_classifier_and_price_swap_warns",
+    "source": "We need 20 pieces at 50 yuan each.",
+    "target": "我们要50块，每块20块。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37b_num_r2_kuai_both_classifier_and_price_ok",
+    "source": "We need 20 pieces at 50 yuan each.",
+    "target": "我们要20块，每块50块。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37c_num_limit_moved_a_en_zh_warns",
+    "source": "Price is 500 yuan, delivery takes at least two days",
+    "target": "价格至少500元，送货两天",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37c_num_limit_moved_a_zh_en_warns",
+    "source": "价格至少500元，送货两天",
+    "target": "Price is 500 yuan, delivery takes at least two days",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37c_num_limit_moved_b_en_zh_warns",
+    "source": "We pay at least 500 yuan and need 30 boxes",
+    "target": "我们付500元，至少需要30箱",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37c_num_limit_moved_b_zh_en_warns",
+    "source": "我们付500元，至少需要30箱",
+    "target": "We pay at least 500 yuan and need 30 boxes",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37c_num_limit_moved_c_en_zh_warns",
+    "source": "Up to 3 days, the price is 500 yuan",
+    "target": "三天，价格最多500元",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37c_num_limit_moved_c_zh_en_warns",
+    "source": "三天，价格最多500元",
+    "target": "Up to 3 days, the price is 500 yuan",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37c_num_limit_same_figure_at_least_500_ok",
+    "source": "at least 500 yuan",
+    "target": "至少500元",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37c_num_limit_same_figure_at_least_30_boxes_500_each_ok",
+    "source": "at least 30 boxes, 500 yuan each",
+    "target": "至少30箱，每箱500元",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37c_num_limit_same_figure_a_kept_ok",
+    "source": "Price is 500 yuan, delivery takes at least two days",
+    "target": "价格500元，送货至少两天",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37c_num_limit_same_figure_b_kept_ok",
+    "source": "We pay at least 500 yuan and need 30 boxes",
+    "target": "我们至少付500元，需要30箱",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37c_num_limit_same_figure_c_kept_ok",
+    "source": "Up to 3 days, the price is 500 yuan",
+    "target": "最多三天，价格500元",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37c_num_limit_same_figure_up_to_30_after_500_ok",
+    "source": "We pay 500 yuan for up to 30 boxes",
+    "target": "我们付500元，最多30箱",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37c_num_limit_same_figure_at_most_after_figure_ok",
+    "source": "We can use 500 at most.",
+    "target": "我们最多能用五百个。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37c_num_limit_same_figure_zuigao_500_ok",
+    "source": "At most 500 yuan.",
+    "target": "最高500元。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37c_num_limit_unread_word_up_to_ok",
+    "source": "We can use up to 500.",
+    "target": "我们最多能用五百个。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37c_num_limit_unread_word_a_maximum_of_ok",
+    "source": "A maximum of 500.",
+    "target": "最多可以要五百个。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37c_num_limit_unread_word_500_max_ok",
+    "source": "500 max.",
+    "target": "最多要五百个。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37c_num_limit_unread_word_minimum_order_ok",
+    "source": "Minimum order is 500 units.",
+    "target": "至少要五百个。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37c_num_limit_unread_word_moq_ok",
+    "source": "The MOQ is 500 units.",
+    "target": "起订量至少要五百个。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37c_num_limit_unread_word_up_to_two_and_a_half_hours_ok",
+    "source": "Up to two and a half hours.",
+    "target": "最多需要两个半小时。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37c_num_limit_unread_word_at_most_three_and_a_half_days_ok",
+    "source": "At most three and a half days.",
+    "target": "最多需要三天半。",
+    "expect_mismatch": false
+  },
+  {
+    "name": "v37c_num_limit_unread_word_turned_round_warns",
+    "source": "We can use up to 500.",
+    "target": "我们至少要五百个。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37c_num_limit_unread_word_dropped_warns",
+    "source": "We need fifty boxes.",
+    "target": "我们最多要五十箱。",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v37c_num_per_one_sanbaiwu_yige_ok",
+    "source": "三百五一个。",
+    "target": "350 each.",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["350"]
+  },
+  {
+    "name": "v37c_num_per_one_liangqianwu_yitai_ok",
+    "source": "两千五一台。",
+    "target": "2,500 per unit.",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["2500"]
+  },
+  {
+    "name": "v37c_num_per_one_yibaiwu_yijin_ok",
+    "source": "一百五一斤。",
+    "target": "150 per jin.",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["150"]
+  },
+  {
+    "name": "v37c_num_per_one_yiwanwu_yidun_ok",
+    "source": "一万五一吨。",
+    "target": "15,000 per ton.",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["15000"]
+  },
+  {
+    "name": "v37c_num_per_one_liangqianwubai_yitai_ok",
+    "source": "两千五百一台。",
+    "target": "2,500 per unit.",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["2500"]
+  },
+  {
+    "name": "v37c_num_per_one_sanbaiwu_yige_vs_310_warns",
+    "source": "三百五一个。",
+    "target": "310 each.",
+    "expect_mismatch": true,
+    "expect_source_numbers": ["350"]
+  },
+  {
+    "name": "v37c_num_genuine_351_ok",
+    "source": "三百五十一。",
+    "target": "351.",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["351"]
+  },
+  {
+    "name": "v37c_num_genuine_2510_ok",
+    "source": "两千五百一十。",
+    "target": "2,510.",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["2510"]
+  },
+  {
+    "name": "v37c_num_genuine_101_ok",
+    "source": "一百零一。",
+    "target": "101.",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["101"]
+  },
+  {
+    "name": "v37c_num_genuine_350_ok",
+    "source": "三百五。",
+    "target": "350.",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["350"]
+  },
+  {
+    "name": "v37c_num_genuine_15000_ok",
+    "source": "一万五。",
+    "target": "15,000.",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["15000"]
+  },
+  {
+    "name": "v37c_num_genuine_2510_bare_yi_ok",
+    "source": "两千五百一。",
+    "target": "2,510.",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["2510"]
+  },
+  {
+    "name": "v37c_num_genuine_351_ge_ok",
+    "source": "三百五十一个。",
+    "target": "351 pieces.",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["351"]
+  },
+  {
+    "name": "v37c_num_genuine_2510_tai_ok",
+    "source": "两千五百一十台。",
+    "target": "2,510 units.",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["2510"]
+  },
+  {
+    "name": "v37c_num_genuine_101_ge_ok",
+    "source": "一百零一个。",
+    "target": "101 pieces.",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["101"]
+  },
+  {
+    "name": "v37c_num_genuine_11_ge_ok",
+    "source": "十一个。",
+    "target": "11 pieces.",
+    "expect_mismatch": false,
+    "expect_source_numbers": ["11"]
+  },
+  {
+    "name": "v37d_roles_shirts_at_each_swapped_en_zh_unresolved",
+    "source": "I want 30 shirts at 45 each",
+    "target": "我要45件衬衫，每件30",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37d_roles_shirts_comma_each_swapped_en_zh_unresolved",
+    "source": "30 shirts, 45 each",
+    "target": "我要45件衬衫，每件30",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37d_roles_shirts_swapped_zh_en_unresolved",
+    "source": "我要45件衬衫，每件30",
+    "target": "I want 30 shirts at 45 each",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37d_roles_pct_split_swapped_en_zh_unresolved",
+    "source": "Pay 30% now and 70% on delivery",
+    "target": "现在付70%，交货时付30%",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37d_roles_pct_split_swapped_zh_en_unresolved",
+    "source": "现在付70%，交货时付30%",
+    "target": "Pay 30% now and 70% on delivery",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37d_roles_day_of_month_swapped_en_zh_unresolved",
+    "source": "Deliver on the 5th, pay on the 15th",
+    "target": "15号送货，5号付款",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37d_roles_day_of_month_swapped_zh_en_unresolved",
+    "source": "15号送货，5号付款",
+    "target": "Deliver on the 5th, pay on the 15th",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37d_roles_sets_words_swapped_en_zh_unresolved",
+    "source": "Twenty sets at fifty each",
+    "target": "五十套，每套二十",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37d_roles_sets_words_swapped_zh_en_unresolved",
+    "source": "五十套，每套二十",
+    "target": "Twenty sets at fifty each",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37d_roles_unanchored_count_reordered_unresolved",
+    "source": "Twenty at fifty each",
+    "target": "一个五十，要二十个",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37d_roles_counted_crosswise_unresolved",
+    "source": "Twenty boxes at fifty each",
+    "target": "一个二十，要五十个",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37d_roles_quote_20_boxes_50_yuan_ok",
+    "source": "20 boxes at 50 yuan each",
+    "target": "20箱，每箱50元",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37d_roles_quote_20_boxes_50_yuan_reordered_ok",
+    "source": "20 boxes at 50 yuan each",
+    "target": "每箱50元，20箱",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37d_roles_quote_20_boxes_50_reordered_counted_ok",
+    "source": "20 boxes at 50 each",
+    "target": "每箱50，20箱",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37d_roles_counted_reordered_ok",
+    "source": "Twenty boxes at fifty each",
+    "target": "一个五十，要二十个",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37d_roles_350_each_en_zh_ok",
+    "source": "350 yuan each",
+    "target": "三百五一个",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37d_roles_350_each_zh_en_ok",
+    "source": "三百五一个",
+    "target": "350 yuan each",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v37d_roles_shirts_at_each_same_order_en_zh_ok",
+    "source": "I want 30 shirts at 45 each",
+    "target": "我要30件衬衫，每件45",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37d_roles_shirts_comma_each_same_order_en_zh_ok",
+    "source": "30 shirts, 45 each",
+    "target": "我要30件衬衫，每件45",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37d_roles_shirts_same_order_zh_en_ok",
+    "source": "我要30件衬衫，每件45",
+    "target": "I want 30 shirts at 45 each",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37d_roles_pct_split_same_order_en_zh_ok",
+    "source": "Pay 30% now and 70% on delivery",
+    "target": "现在付30%，交货时付70%",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37d_roles_pct_split_same_order_zh_en_ok",
+    "source": "现在付30%，交货时付70%",
+    "target": "Pay 30% now and 70% on delivery",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37d_roles_day_of_month_same_order_en_zh_ok",
+    "source": "Deliver on the 5th, pay on the 15th",
+    "target": "5号送货，15号付款",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37d_roles_day_of_month_same_order_zh_en_ok",
+    "source": "5号送货，15号付款",
+    "target": "Deliver on the 5th, pay on the 15th",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v37d_roles_sets_words_same_order_en_zh_ok",
+    "source": "Twenty sets at fifty each",
+    "target": "二十套，每套五十",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v38_half_unit_sanbaiwu_yijinban_vs_310_5_jin_warns",
+    "source": "三百五一斤半",
+    "target": "310.5 jin",
+    "expect_mismatch": true,
+    "expect_source_numbers": ["1.5 jin", "350"]
+  },
+  {
+    "name": "v38_half_unit_sanbaiwu_yijinban_vs_310_5_jin_rev_warns",
+    "source": "310.5 jin",
+    "target": "三百五一斤半",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v38_half_unit_sanbaiwu_yijinban_vs_155_25_kg_warns",
+    "source": "三百五一斤半",
+    "target": "155.25 kg",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v38_half_unit_sanbaiwu_yijinban_vs_350_5_jin_warns",
+    "source": "三百五一斤半",
+    "target": "350.5 jin",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v38_half_unit_sanbaiwu_yijinban_vs_351_5_jin_warns",
+    "source": "三百五一斤半",
+    "target": "351.5 jin",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v38_half_unit_sanbaiwu_yijinban_vs_350_per_jin_warns",
+    "source": "三百五一斤半",
+    "target": "350 yuan per jin",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v38_half_unit_sanbaiwu_yijinban_vs_swapped_units_warns",
+    "source": "三百五一斤半",
+    "target": "1.5 yuan for 350 jin",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v38_half_unit_sanbaiwu_yijinban_vs_350_per_1_5_jin_ok",
+    "source": "三百五一斤半",
+    "target": "350 per 1.5 jin",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["1.5 jin", "350"]
+  },
+  {
+    "name": "v38_half_unit_sanbaiwu_yijinban_vs_350_yuan_1_5_jin_ok",
+    "source": "三百五一斤半",
+    "target": "350 yuan for 1.5 jin",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v38_half_unit_sanbaiwu_yijinban_vs_350_yuan_750g_ok",
+    "source": "三百五一斤半",
+    "target": "350 yuan for 750 g",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v38_half_unit_sanbaiwu_yijinban_vs_reordered_ok",
+    "source": "三百五一斤半",
+    "target": "1.5 jin for 350 yuan",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v38_half_unit_liangqianwu_yinianban_vs_2100_5_warns",
+    "source": "两千五一年半",
+    "target": "2100.5 years",
+    "expect_mismatch": true,
+    "expect_source_numbers": ["1.5", "2500"]
+  },
+  {
+    "name": "v38_half_unit_liangqianwu_yinianban_ok",
+    "source": "两千五一年半",
+    "target": "2,500 for 1.5 years",
+    "expect_mismatch": false,
+    "expect_unresolved": true,
+    "expect_source_numbers": ["1.5", "2500"]
+  },
+  {
+    "name": "v38_half_unit_liangqianwu_yinianban_swapped_unresolved",
+    "source": "两千五一年半",
+    "target": "1.5 for 2,500 years",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v38_half_unit_yibaiwu_yimiban_vs_110_5_warns",
+    "source": "一百五一米半",
+    "target": "110.5 m",
+    "expect_mismatch": true,
+    "expect_source_numbers": ["1.5 m", "150"]
+  },
+  {
+    "name": "v38_half_unit_yibaiwu_yimiban_ok",
+    "source": "一百五一米半",
+    "target": "150 for 1.5 m",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v38_half_unit_liangqianwubai_yijinban_vs_2510_5_warns",
+    "source": "两千五百一斤半",
+    "target": "2,510.5 jin",
+    "expect_mismatch": true,
+    "expect_source_numbers": ["1.5 jin", "2500"]
+  },
+  {
+    "name": "v38_half_unit_liangqianwubai_yijinban_ok",
+    "source": "两千五百一斤半",
+    "target": "2,500 for 1.5 jin",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v38_half_unit_yiwanwu_yidunban_ok",
+    "source": "一万五一吨半",
+    "target": "15,000 for 1.5 tons",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["1.5 ton", "15000"]
+  },
+  {
+    "name": "v38_half_unit_yiyiwu_yidunban_ok",
+    "source": "一亿五一吨半",
+    "target": "150 million for 1.5 tons",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["1.5 ton", "150000000"]
+  },
+  {
+    "name": "v38_half_unit_sanbaiwu_yigeban_xiaoshi_ok",
+    "source": "三百五一个半小时",
+    "target": "350 for 1.5 hours",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["1.5 hr", "350"]
+  },
+  {
+    "name": "v38_half_unit_sanbaiwu_yixiangban_ok",
+    "source": "三百五一箱半",
+    "target": "350 for 1.5 boxes",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["1.5", "350"]
+  },
+  {
+    "name": "v38_half_unit_sanbaiwu_yidaban_ok",
+    "source": "三百五一打半",
+    "target": "350 yuan for 18 pieces",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["18", "350"]
+  },
+  {
+    "name": "v38_half_unit_sanbaiwu_liangjinban_ok",
+    "source": "三百五两斤半",
+    "target": "350 for 2.5 jin",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["2.5 jin", "350"]
+  },
+  {
+    "name": "v38_half_unit_sanshiwu_yijinban_ok",
+    "source": "三十五一斤半",
+    "target": "35 for 1.5 jin",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["1.5 jin", "35"]
+  },
+  {
+    "name": "v38_half_unit_yibailingwu_yijinban_ok",
+    "source": "一百零五一斤半",
+    "target": "105 for 1.5 jin",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["1.5 jin", "105"]
+  },
+  {
+    "name": "v38_half_unit_zuiduo_sanbaiwu_yijinban_ok",
+    "source": "最多三百五一斤半",
+    "target": "At most 350 yuan for 1.5 jin",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["1.5 jin", "<=350"]
+  },
+  {
+    "name": "v38_half_unit_zuiduo_sanbaiwu_yijinban_moved_warns",
+    "source": "最多三百五一斤半",
+    "target": "350 yuan for at most 1.5 jin",
+    "expect_mismatch": true
+  },
+  {
+    "name": "v38_half_unit_sanbaiwu_banjin_vs_350_5_warns",
+    "source": "三百五半斤",
+    "target": "350.5 jin",
+    "expect_mismatch": true,
+    "expect_source_numbers": ["0.5 jin", "350"]
+  },
+  {
+    "name": "v38_half_unit_sanbaiwu_banjin_ok",
+    "source": "三百五半斤",
+    "target": "350 yuan for half a jin",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v38_half_unit_sanbaiwu_yikuaiban_vs_310_5_warns",
+    "source": "三百五一块半",
+    "target": "310.5 yuan",
+    "expect_mismatch": true,
+    "expect_source_numbers": ["1.5 CNY", "350"]
+  },
+  {
+    "name": "v38_half_unit_sanbaiwu_liangjin_ok",
+    "source": "三百五两斤",
+    "target": "350 yuan for 2 jin",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["350", "2 jin"]
+  },
+  {
+    "name": "v38_half_unit_genuine_yijinban_ok",
+    "source": "一斤半",
+    "target": "1.5 jin",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["1.5 jin"]
+  },
+  {
+    "name": "v38_half_unit_genuine_shijinban_ok",
+    "source": "十斤半",
+    "target": "10.5 jin",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["10.5 jin"]
+  },
+  {
+    "name": "v38_half_unit_genuine_shiyijinban_ok",
+    "source": "十一斤半",
+    "target": "11.5 jin",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["11.5 jin"]
+  },
+  {
+    "name": "v38_half_unit_genuine_sanbaiwushijinban_ok",
+    "source": "三百五十斤半",
+    "target": "350.5 jin",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["350.5 jin"]
+  },
+  {
+    "name": "v38_half_unit_genuine_sanbaiwushiyijinban_ok",
+    "source": "三百五十一斤半",
+    "target": "351.5 jin",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["351.5 jin"]
+  },
+  {
+    "name": "v38_half_unit_genuine_yibailingyijinban_ok",
+    "source": "一百零一斤半",
+    "target": "101.5 jin",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["101.5 jin"]
+  },
+  {
+    "name": "v38_half_unit_genuine_liangqianwubaiyishijinban_ok",
+    "source": "两千五百一十斤半",
+    "target": "2,510.5 jin",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["2510.5 jin"]
+  },
+  {
+    "name": "v38_half_unit_genuine_yibaijinban_ok",
+    "source": "一百斤半",
+    "target": "100.5 jin",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["100.5 jin"]
+  },
+  {
+    "name": "v38_half_unit_genuine_sanbaiwu_yige_ok",
+    "source": "三百五一个",
+    "target": "350 yuan each",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["350"]
+  },
+  {
+    "name": "v38_half_unit_yibaiyi_kuaiban_ok",
+    "source": "一百一块半",
+    "target": "110.5 yuan",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["110.5 CNY"]
+  },
+  {
+    "name": "v38_half_unit_yiqianyi_kuaiban_ok",
+    "source": "一千一块半",
+    "target": "1,100.5 yuan",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["1100.5 CNY"]
+  },
+  {
+    "name": "v38_half_unit_liangqianwubaiyi_kuaiban_ok",
+    "source": "两千五百一块半",
+    "target": "2,510.5 yuan",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["2510.5 CNY"]
+  },
+  {
+    "name": "v38_half_unit_wushiliang_kuaiban_ok",
+    "source": "五十两块半",
+    "target": "50 for 2.5 yuan",
+    "expect_mismatch": false,
+    "expect_unresolved": false,
+    "expect_source_numbers": ["2.5 CNY", "50"]
+  },
+  {
+    "name": "v39_roles_shirts_same_order_wrong_en_zh",
+    "source": "I want 30 shirts at 45 each.",
+    "target": "每件30，我要45件衬衫。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v39_roles_shirts_same_order_wrong_zh_en",
+    "source": "每件30，我要45件衬衫。",
+    "target": "I want 30 shirts at 45 each.",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v39_roles_schedule_same_order_wrong_en_zh",
+    "source": "Pay 30% now and 70% on delivery.",
+    "target": "交货时付30%，现在付70%。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v39_roles_schedule_same_order_wrong_zh_en",
+    "source": "交货时付30%，现在付70%。",
+    "target": "Pay 30% now and 70% on delivery.",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v39_roles_dates_same_order_wrong_en_zh",
+    "source": "Deliver on the 5th, pay on the 15th.",
+    "target": "5号付款，15号送货。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v39_roles_dates_same_order_wrong_zh_en",
+    "source": "5号付款，15号送货。",
+    "target": "Deliver on the 5th, pay on the 15th.",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v39_roles_control_20_boxes_50_yuan_en_zh",
+    "source": "We need twenty boxes at fifty yuan each.",
+    "target": "二十箱，每箱五十元。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v39_roles_control_20_boxes_50_yuan_reordered",
+    "source": "We need twenty boxes at fifty yuan each.",
+    "target": "每箱五十元，二十箱。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v39_roles_control_simple_350_yuan_en_zh",
+    "source": "The price is 350 yuan.",
+    "target": "价格是三百五十元。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v39_roles_calendar_dates_same_order_wrong",
+    "source": "Deliver on May 5, pay on May 15.",
+    "target": "5月5日付款，5月15日送货。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v39_roles_weekdays_same_order_wrong",
+    "source": "Ship on Monday, pay on Friday.",
+    "target": "周一付款，周五发货。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v39_roles_clock_times_same_order_wrong",
+    "source": "Start at 9:00 AM, end at 5:00 PM.",
+    "target": "上午9点结束，下午5点开始。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v39_roles_months_same_order_wrong",
+    "source": "Order in May, ship in July.",
+    "target": "5月发货，7月下单。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v39_roles_quarters_same_order_wrong",
+    "source": "Build in Q1, ship in Q3.",
+    "target": "第一季度发货，第三季度生产。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v39_roles_codes_same_order_wrong",
+    "source": "Order 00127, invoice 00456.",
+    "target": "发票00127，订单00456。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v39_roles_two_prices_same_ccy_same_order_wrong",
+    "source": "Item A costs $20 and item B costs $50.",
+    "target": "B商品20美元，A商品50美元。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v39_roles_container_size_same_order_wrong",
+    "source": "I need two twenty-foot containers.",
+    "target": "我需要2尺的20个集装箱。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v39_roles_years_price_same_order_wrong",
+    "source": "两千五一年半",
+    "target": "2,500 years for 1.5",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v39_roles_three_fig_range_trap_unresolved",
+    "source": "I want 20 shirts, 30 to 40 each.",
+    "target": "每件20，我要30到40件衬衫。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v39_roles_three_fig_or_trap_unresolved",
+    "source": "I want 200 shirts, 300 or 400 each.",
+    "target": "每件200，我要300或400件衬衫。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v39_roles_three_fig_from_to_trap_unresolved",
+    "source": "30 shirts, price changed from 40 to 50.",
+    "target": "单价30，衬衫从40件改成50件。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v39_roles_cmp_trap_shirts_unresolved",
+    "source": "At least 30 shirts at 45 each.",
+    "target": "每件至少30，我要45件衬衫。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v39_roles_cmp_trap_pct_unresolved",
+    "source": "Pay at least 30% now and 70% on delivery.",
+    "target": "交货时至少付30%，现在付70%。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v39_roles_from_to_vs_or_unresolved",
+    "source": "From 15 to 50.",
+    "target": "15或50。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v39_roles_from_to_dropped_split_ccy_unresolved",
+    "source": "The price went from 15 to 50 yuan.",
+    "target": "15和50元。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v39_roles_deposit_balance_dropped_split_ccy_unresolved",
+    "source": "Deposit 30, balance 70 yuan.",
+    "target": "30和70元。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v39_roles_boxes_each_same_order_crossed_counted_unresolved",
+    "source": "Twenty boxes at fifty each.",
+    "target": "每箱二十，五十箱。",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v39_roles_half_boxes_swapped_unresolved",
+    "source": "三百五一箱半",
+    "target": "1.5 for 350 boxes",
+    "expect_mismatch": false,
+    "expect_unresolved": true
+  },
+  {
+    "name": "v39_roles_half_boxes_ccy_swapped_warns",
+    "source": "三百五一箱半",
+    "target": "1.5 yuan for 350 boxes",
+    "expect_mismatch": true,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v39_roles_kuai_same_order_swap_warns",
+    "source": "We need 20 pieces at 50 yuan each.",
+    "target": "每块20块，我们要50块。",
+    "expect_mismatch": true,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v39_roles_settled_shirts_with_yuan_ok",
+    "source": "I want 30 shirts at 45 yuan each.",
+    "target": "我要30件衬衫，每件45元。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v39_roles_settled_deposit_balance_pct_ok",
+    "source": "Pay 30% deposit and 70% balance.",
+    "target": "定金30%，尾款70%。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v39_roles_settled_deposit_balance_reordered_ok",
+    "source": "Pay 30% deposit and 70% balance.",
+    "target": "尾款70%，定金30%。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v39_roles_settled_from_to_bare_range_no_noun_ok",
+    "source": "From 15 to 50.",
+    "target": "15到50。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v39_roles_settled_time_from_to_ok",
+    "source": "From 9:00 AM to 5:00 PM.",
+    "target": "上午9点到下午5点。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v39_roles_settled_price_and_days_limit_ok",
+    "source": "Price is 500 yuan, delivery takes at least two days.",
+    "target": "价格是500元，送货至少两天。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v39_roles_settled_kuai_glass_reordered_ok",
+    "source": "We need 20 pieces of glass at 50 yuan each.",
+    "target": "每块50元，我们要20块玻璃。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v39_roles_settled_three_fig_anchored_range_ok",
+    "source": "20 boxes, 30 to 40 yuan each.",
+    "target": "每箱30到40元，20箱。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v39_roles_settled_equal_values_ok",
+    "source": "Pack 6 blue and 6 red.",
+    "target": "装6个蓝色和6个红色。",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  },
+  {
+    "name": "v39_roles_settled_approx_range_or_ok",
+    "source": "Three or four people",
+    "target": "三四个人",
+    "expect_mismatch": false,
+    "expect_unresolved": false
+  }
+]

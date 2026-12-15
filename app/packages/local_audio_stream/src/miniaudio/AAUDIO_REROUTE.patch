@@ -1,0 +1,168 @@
+AAudio reroute lifetime tokens (Stage 11A, c84e176, miniaudio.h)
+Apply from app/ with git apply --check first. These three hunks are the callback,
+stream teardown and queued worker parts of the change at lines 37584-37620,
+37932-37964 and 38442-38462 of the patched header.
+
+The stream owns a token. Each queued job holds another reference until it runs.
+Under rerouteLock, detach the device under callbackLock before closing a stream.
+Never hold callbackLock across close. A queued job may find a detached token.
+
+When updating a pristine upstream header, also port the supporting job, context
+and device fields, callback registration, token allocation, locked start/stop,
+reinit and mutex lifetime changes from the full vendor delta. From app/ use
+git diff --relative c84e176^ c84e176 -- packages/local_audio_stream/src/miniaudio/miniaudio.h
+The full delta already includes these hunks. Run mixer_prop_test after updating.
+
+--- a/packages/local_audio_stream/src/miniaudio/miniaudio.h
++++ b/packages/local_audio_stream/src/miniaudio/miniaudio.h
+@@ -37572,37 +37581,42 @@ static ma_aaudio_allowed_capture_policy_t ma_to_allowed_capture_policy__aaudio(m
+     return MA_AAUDIO_ALLOW_CAPTURE_BY_ALL;
+ }
+
+-static void ma_stream_error_callback__aaudio(ma_AAudioStream* pStream, void* pUserData, ma_aaudio_result_t error)
++/* One token per stream incarnation. Queued jobs own a reference, never a naked device pointer. */
++struct ma_aaudio_route
+ {
+-    ma_result result;
+-    ma_job job;
+-    ma_device* pDevice = (ma_device*)pUserData;
+-    MA_ASSERT(pDevice != NULL);
+-
+-    (void)error;
+-
+-    ma_log_postf(ma_device_get_log(pDevice), MA_LOG_LEVEL_INFO, "[AAudio] ERROR CALLBACK: error=%d, AAudioStream_getState()=%d\n", error, ((MA_PFN_AAudioStream_getState)pDevice->pContext->aaudio.AAudioStream_getState)(pStream));
+-
+-    /*
+-    When we get an error, we'll assume that the stream is in an erroneous state and needs to be restarted. From the documentation,
+-    we cannot do this from the error callback. Therefore we are going to use an event thread for the AAudio backend to do this
+-    cleanly and safely.
+-    */
+-    job = ma_job_init(MA_JOB_TYPE_DEVICE_AAUDIO_REROUTE);
+-    job.data.device.aaudio.reroute.pDevice = pDevice;
++    ma_context* pContext;
++    ma_device* pDevice; /* Cleared under BOTH locks before the stream is closed. */
++    ma_device_type type;
++    ma_uint32 refs;
++};
+
+-    if (pStream == pDevice->aaudio.pStreamCapture) {
+-        job.data.device.aaudio.reroute.deviceType = ma_device_type_capture;
+-    }
+-    else {
+-        job.data.device.aaudio.reroute.deviceType = ma_device_type_playback;
++static void ma_route_release__aaudio(ma_aaudio_route* pRoute)
++{
++    if (ma_atomic_fetch_sub_32(&pRoute->refs, 1) == 1) {
++        ma_free(pRoute, &pRoute->pContext->allocationCallbacks);
+     }
++}
+
+-    result = ma_device_job_thread_post(&pDevice->pContext->aaudio.jobThread, &job);
+-    if (result != MA_SUCCESS) {
+-        ma_log_postf(ma_device_get_log(pDevice), MA_LOG_LEVEL_INFO, "[AAudio] Device Disconnected. Failed to post job for rerouting.\n");
+-        return;
++static void ma_stream_error_callback__aaudio(ma_AAudioStream* pStream, void* pUserData, ma_aaudio_result_t error)
++{
++    ma_aaudio_route* pRoute = (ma_aaudio_route*)pUserData;
++    ma_context* pContext = pRoute->pContext;
++    ma_device* pDevice;
++    (void)pStream;
++    (void)error;
++    ma_mutex_lock(&pContext->aaudio.callbackLock);
++    pDevice = pRoute->pDevice;
++    if (pDevice != NULL && pDevice->pContext != NULL && !pDevice->aaudio.isUninitializing &&
++            ma_device_get_state(pDevice) != ma_device_state_uninitialized) {
++        ma_job job = ma_job_init(MA_JOB_TYPE_DEVICE_AAUDIO_REROUTE);
++        job.data.device.aaudio.reroute.pRoute = pRoute;
++        ma_atomic_fetch_add_32(&pRoute->refs, 1);
++        if (ma_device_job_thread_post(&pContext->aaudio.jobThread, &job) != MA_SUCCESS) {
++            ma_route_release__aaudio(pRoute);
++            ma_device__on_notification_stopped(pDevice);
++        }
+     }
++    ma_mutex_unlock(&pContext->aaudio.callbackLock);
+ }
+
+ static ma_aaudio_data_callback_result_t ma_stream_data_callback_capture__aaudio(ma_AAudioStream* pStream, void* pUserData, void* pAudioData, int32_t frameCount)
+@@ -37912,20 +37929,37 @@ static ma_result ma_context_get_device_info__aaudio(ma_context* pContext, ma_dev
+ }
+
+
+-static ma_result ma_device_uninit__aaudio(ma_device* pDevice)
++/* Caller owns rerouteLock. Invalidate the token before close joins any concurrent callback. */
++static void ma_close_device_stream__aaudio(ma_device* pDevice, ma_device_type type)
+ {
+-    MA_ASSERT(pDevice != NULL);
+-
+-    if (pDevice->type == ma_device_type_capture || pDevice->type == ma_device_type_duplex) {
+-        ma_close_stream__aaudio(pDevice->pContext, (ma_AAudioStream*)pDevice->aaudio.pStreamCapture);
+-        pDevice->aaudio.pStreamCapture = NULL;
+-    }
+-
+-    if (pDevice->type == ma_device_type_playback || pDevice->type == ma_device_type_duplex) {
+-        ma_close_stream__aaudio(pDevice->pContext, (ma_AAudioStream*)pDevice->aaudio.pStreamPlayback);
+-        pDevice->aaudio.pStreamPlayback = NULL;
++    ma_context* pContext = pDevice->pContext;
++    ma_aaudio_route** ppRoute = type == ma_device_type_capture ?
++            &pDevice->aaudio.captureRoute : &pDevice->aaudio.playbackRoute;
++    ma_ptr* ppStream = type == ma_device_type_capture ?
++            &pDevice->aaudio.pStreamCapture : &pDevice->aaudio.pStreamPlayback;
++    if (*ppRoute != NULL) {
++        ma_mutex_lock(&pContext->aaudio.callbackLock);
++        (*ppRoute)->pDevice = NULL;
++        ma_mutex_unlock(&pContext->aaudio.callbackLock);
++        if (*ppStream != NULL) {
++            ma_close_stream__aaudio(pContext, (ma_AAudioStream*)*ppStream);
++            *ppStream = NULL;
++        }
++        ma_route_release__aaudio(*ppRoute);
++        *ppRoute = NULL;
+     }
++}
+
++static ma_result ma_device_uninit__aaudio(ma_device* pDevice)
++{
++    ma_context* pContext = pDevice->pContext;
++    ma_mutex_lock(&pContext->aaudio.rerouteLock);
++    ma_mutex_lock(&pContext->aaudio.callbackLock);
++    pDevice->aaudio.isUninitializing = MA_TRUE;
++    ma_mutex_unlock(&pContext->aaudio.callbackLock);
++    ma_close_device_stream__aaudio(pDevice, ma_device_type_capture);
++    ma_close_device_stream__aaudio(pDevice, ma_device_type_playback);
++    ma_mutex_unlock(&pContext->aaudio.rerouteLock);
+     return MA_SUCCESS;
+ }
+
+@@ -38353,15 +38441,24 @@ static ma_result ma_context_init__aaudio(ma_context* pContext, const ma_context_
+
+ static ma_result ma_job_process__device__aaudio_reroute(ma_job* pJob)
+ {
++    ma_aaudio_route* pRoute = (ma_aaudio_route*)pJob->data.device.aaudio.reroute.pRoute;
++    ma_context* pContext = pRoute->pContext;
+     ma_device* pDevice;
+-
+-    MA_ASSERT(pJob != NULL);
+-
+-    pDevice = (ma_device*)pJob->data.device.aaudio.reroute.pDevice;
+-    MA_ASSERT(pDevice != NULL);
+-
+-    /* Here is where we need to reroute the device. To do this we need to uninitialize the stream and reinitialize it. */
+-    return ma_device_reinit__aaudio(pDevice, (ma_device_type)pJob->data.device.aaudio.reroute.deviceType);
++    ma_result result = MA_SUCCESS;
++    ma_mutex_lock(&pContext->aaudio.rerouteLock);
++    pDevice = pRoute->pDevice;
++    if (pDevice != NULL && pDevice->pContext != NULL && !pDevice->aaudio.isUninitializing &&
++            ma_device_get_state(pDevice) != ma_device_state_uninitialized) {
++        result = ma_device_reinit_locked__aaudio(pDevice, pRoute->type);
++        if (result != MA_SUCCESS) {
++            ma_close_device_stream__aaudio(pDevice, pRoute->type);
++            pDevice->aaudio.streamsStarted = MA_FALSE;
++            ma_device__on_notification_stopped(pDevice);
++        }
++    }
++    ma_mutex_unlock(&pContext->aaudio.rerouteLock);
++    ma_route_release__aaudio(pRoute);
++    return result;
+ }
+ #else
+ /* Getting here means there is no AAudio backend so we need a no-op job implementation. */

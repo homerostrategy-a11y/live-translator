@@ -1,0 +1,12 @@
+data: {"id":"chatcmpl-mt-1","choices":[{"delta":{"content":"","role":"assistant"},"index":0,"logprobs":null,"finish_reason":null}],"object":"chat.completion.chunk","usage":null,"created":1764900000,"system_fingerprint":null,"model":"qwen-mt-lite"}
+
+data: {"id":"chatcmpl-mt-1","choices":[{"delta":{"content":"我们明天下午，"},"finish_reason":null,"index":0,"logprobs":null}],"object":"chat.completion.chunk","usage":null,"created":1764900000,"system_fingerprint":null,"model":"qwen-mt-lite"}
+
+data: {"id":"chatcmpl-mt-1","choices":[{"delta":{"content":"在车站见面吗？"},"finish_reason":null,"index":0,"logprobs":null}],"object":"chat.completion.chunk","usage":null,"created":1764900000,"system_fingerprint":null,"model":"qwen-mt-lite"}
+
+data: {"id":"chatcmpl-mt-1","choices":[{"delta":{"content":""},"finish_reason":"stop","index":0,"logprobs":null}],"object":"chat.completion.chunk","usage":null,"created":1764900000,"system_fingerprint":null,"model":"qwen-mt-lite"}
+
+data: {"id":"chatcmpl-mt-1","choices":[],"object":"chat.completion.chunk","usage":{"prompt_tokens":36,"completion_tokens":11,"total_tokens":47},"created":1764900000,"system_fingerprint":null,"model":"qwen-mt-lite"}
+
+data: [DONE]
+

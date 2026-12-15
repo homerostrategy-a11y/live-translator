@@ -1,0 +1,10 @@
+== v1, 2 calls ==
+Length: 7.63 call minutes. Utterances: 13 saved, 2 lost.
+Duplicate cards | 1 | 13 saved | 7.7 per 100
+Lost speech | 2 | 13 saved + 2 lost = 15 | 13.3 per 100
+Wrong direction | 0 | 13 saved | 0.0 per 100
+Cards for a sound that was not speech | 0 | 13 saved | 0.0 per 100
+Restarts without a network drop | 2 | 7.63 call minutes | 0.262 per minute (15.7 per hour)
+Utterances without voice | 1 | 13 saved | 7.7 per 100
+Translated text appears: median -235 ms, p95 1329 ms (13 counted)
+Voice starts: median 1062 ms, p95 over the limit (13 counted)

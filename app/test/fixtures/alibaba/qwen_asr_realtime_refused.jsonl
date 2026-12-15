@@ -1,0 +1,2 @@
+{"event_id":"event_0001","type":"session.created","session":{"turn_detection":{"threshold":0.2,"silence_duration_ms":800,"type":"server_vad"},"input_audio_format":"pcm","model":"qwen3-asr-flash-realtime","modalities":["text"],"id":"sess_0001","sample_rate":16000,"input_audio_transcription":{"model":"qwen3-asr-flash-realtime"},"object":"realtime.session"}}
+{"code":"Arrearage","message":"Access denied, please make sure your account is in good standing.","request_id":"00000000-0000-0000-0000-000000000001"}

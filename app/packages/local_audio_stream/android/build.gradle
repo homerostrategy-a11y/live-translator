@@ -1,0 +1,35 @@
+group 'com.homer.local_audio_stream'
+version '1.0'
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.7.0'
+    }
+}
+
+apply plugin: 'com.android.library'
+
+android {
+    namespace 'com.homer.local_audio_stream'
+    compileSdk 36
+    ndkVersion "28.2.13676358"
+
+    externalNativeBuild {
+        cmake {
+            path "../src/CMakeLists.txt"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    defaultConfig {
+        minSdk 24
+    }
+}

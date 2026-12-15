@@ -1,0 +1,23 @@
+== v1 call v1_call_a ==
+Length: 6.30 call minutes. Utterances: 8 saved, 0 lost.
+Duplicate cards | 1 | 8 saved | 12.5 per 100
+Lost speech | 0 | 8 saved + 0 lost = 8 | 0.0 per 100
+Wrong direction | 0 | 8 saved | 0.0 per 100
+Cards for a sound that was not speech | 0 | 8 saved | 0.0 per 100
+Restarts without a network drop | 2 | 6.30 call minutes | 0.317 per minute (19.0 per hour)
+Utterances without voice | 1 | 8 saved | 12.5 per 100
+Duplicate: t_6, t_5
+Without voice: t_6
+Restart: at 20:45:21.637
+Restart: at 20:46:26.169
+Translated text appears: median -235 ms, p95 752 ms (8 counted)
+Voice starts: median 1046 ms, p95 over the limit (8 counted)
+Held up by a microphone gap: not in v1's journal
+Green marks: 0
+Also: saved turns 8
+Also: replies thrown away 6 (language 5, empty 1)
+Also: no-reply rows 34, with speech detected 0
+Also: restart rows 4 (restart: no reaction to speech)
+Also: planned refreshes 2 rows
+Also: connection closes 0
+Also: cost per minute not available

@@ -1,0 +1,24 @@
+{"type": "session_start", "session": "v2_join", "app": "live_translator_2", "build": "fixture", "mode": "live", "started_at": "2026-12-06T10:00:00.000", "lang1": "en", "lang2": "zh", "save_source_audio": true, "recording": "v2_join.wav"}
+{"type": "trace", "event": "connection", "at_ms": 40, "state": "open", "first_sample": 0, "replay_ms": 0}
+{"type": "sentence", "id": "s1", "turn_id": "t1", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "I am at the door.", "start_sample": 16000, "end_sample": 32000, "speech_end_mono_ms": 2000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s1", "translated_text": "(I am at the door.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s1", "state": "text_only", "reason": "voice_timeout"}
+{"type": "sentence", "id": "s2", "turn_id": "t1", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "Please let me in.", "start_sample": 40799, "end_sample": 56000, "speech_end_mono_ms": 3500, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s2", "translated_text": "(Please let me in.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s2", "state": "text_only", "reason": "voice_timeout"}
+{"type": "sentence", "id": "s3", "turn_id": "t1", "speaker": 1, "lang": "en", "label": null, "decision": "script", "heard_text": "It is cold outside.", "start_sample": 64800, "end_sample": 80000, "speech_end_mono_ms": 5000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s3", "translated_text": "(It is cold outside.)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s3", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s3", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s3", "state": "played"}
+{"type": "sentence", "id": "s4", "turn_id": "t2", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "马上来。", "start_sample": 80100, "end_sample": 96000, "speech_end_mono_ms": 6000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s4", "translated_text": "(马上来。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s4", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s4", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s4", "state": "played"}
+{"type": "sentence", "id": "s5", "turn_id": "t2", "speaker": 2, "lang": "zh", "label": null, "decision": "script", "heard_text": "请等一下。", "start_sample": 96000, "end_sample": 112000, "speech_end_mono_ms": 7000, "heard_final_ms": 300, "timestamp": "2026-12-06T10:00:00.000"}
+{"type": "sentence_update", "id": "s5", "translated_text": "(请等一下。)", "first_text_ms": 400, "translate_attempts": 1}
+{"type": "sentence_update", "id": "s5", "first_audio_mixer_ms": 1200}
+{"type": "sentence_update", "id": "s5", "voice_ms": 1500}
+{"type": "sentence_update", "id": "s5", "state": "played"}
+{"type": "session_end", "ended_at": "2026-12-06T11:00:00.000", "duration_ms": 300000, "sentences": 5, "turns": 2, "reconnects": 0, "max_voice_backlog_ms": 0, "voices_dropped_for_backlog": 0}

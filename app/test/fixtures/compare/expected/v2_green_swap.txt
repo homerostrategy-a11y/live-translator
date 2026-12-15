@@ -1,0 +1,5 @@
+== v2 call v2_green_swap ==
+Green marks: 2
+Green mark: s1 | Two rooms: the small one 300 yuan and the big one 500 yuan. | 两个房间：小的500元，大的300元。
+Green mark: s2 | 一共是八百元。 | That is 800 yuan in all.
+Also: red figure marks 1

@@ -1,0 +1,1 @@
+{"event_id":"event_1","type":"error","error":{"type":"invalid_request_error","code":"invalid_api_key","message":"Invalid API key: k3y-fake-0123456789abcdef","param":null,"event_id":"ev_1"}}

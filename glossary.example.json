@@ -1,0 +1,8 @@
+{
+  "description": "Example EN <-> ZH glossary in Live Translator 1's format. Copy it to glossary.json (or add pairs in Settings) and replace these sample pairs with your own names and terms.",
+  "phrases": {
+    "Green Valley Park": "绿谷公园",
+    "Riverside Library": "河畔图书馆",
+    "Lantern Festival": "元宵节"
+  }
+}
