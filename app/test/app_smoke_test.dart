@@ -132,7 +132,7 @@ void main() {
     final audio = FakeAudio(clock);
     final paths = AppPaths.inFolder(dir, Directory(joinPath(dir.path, 'sessions')));
     final controller = AppController(paths: paths, clock: clock, backend: audio, ops: FileOps(pause: (_) {}));
-    controller.setEngine(EngineChoice.offlineDemo);
+    controller.saveSettings(const AppSettings(engine: EngineChoice.offlineDemo, saveSourceAudio: true));
 
     await tester.pumpWidget(LiveTranslatorApp(controller: controller));
     expect(find.text('Start Offline Demo'), findsOneWidget);
@@ -283,6 +283,11 @@ void main() {
 
     await tester.pumpWidget(MaterialApp(home: SettingsView(controller: controller)));
     final text = tester.widget<Text>(find.textContaining('16 kHz WAV')).data!;
+    expect(text, contains('Microphone recording is off by default for new installs.'));
+    expect(text, contains('Text transcripts stay in History on this device until you delete them'));
+    expect(text, contains('saved audio (translated voice clips and optional microphone recordings) '
+        'is pruned automatically after 14 days or 1.5 GB (latest call under 14 days kept).'));
+    expect(text, isNot(contains('translated voice clips stay in History')));
     expect(text, contains('in its sessions folder on this device'));
     expect(text, contains('copied off the device (from the phone to the PC, over USB)'));
     expect(text, contains('Delete in History removes only the files on the device where it is pressed'));

@@ -1,3 +1,7 @@
+import java.nio.file.Files
+import java.nio.file.LinkOption
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -35,9 +39,34 @@ android {
         versionName = flutter.versionName
     }
 
+    // Only a missing file opts out. A broken release configuration must never produce a debug-signed APK.
+    val signingFile = rootProject.file("key.properties").takeIf {
+        !Files.notExists(it.toPath(), LinkOption.NOFOLLOW_LINKS)
+    }
+    if (signingFile != null) {
+        val props = Properties()
+        signingFile.inputStream().use { props.load(it) }
+        for (field in listOf("storeFile", "storePassword", "keyAlias", "keyPassword")) {
+            require(!props.getProperty(field).isNullOrBlank()) { "Missing or blank $field in android/key.properties" }
+        }
+        // Resolve relative paths beside key.properties.
+        val keystore = rootProject.file(props.getProperty("storeFile").trim())
+        require(keystore.isFile) { "storeFile in android/key.properties must point to an existing keystore file" }
+        signingConfigs.create("release") {
+            storeFile = keystore
+            storePassword = props.getProperty("storePassword")
+            keyAlias = props.getProperty("keyAlias")
+            keyPassword = props.getProperty("keyPassword")
+        }
+    }
+
     buildTypes {
         release {
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (signingFile == null) {
+                signingConfigs.getByName("debug")
+            } else {
+                signingConfigs.getByName("release")
+            }
         }
     }
 }

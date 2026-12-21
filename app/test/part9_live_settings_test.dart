@@ -27,7 +27,8 @@ const _sentence = 'Please call Yezi tomorrow';
 const _terms = {'Yezi': '叶子'};
 
 class _Fixture {
-  _Fixture(Clock clock, {List<Utterance> script = const [], int eosMs = 0, SocketOpener? open, FileOps? ops})
+  _Fixture(Clock clock, {List<Utterance> script = const [], int eosMs = 0, SocketOpener? open, FileOps? ops,
+      bool record = false})
       : audio = FakeAudio(clock) {
     final dir = Directory.systemTemp.createTempSync('lt2_live_settings_');
     addTearDown(() => dir.deleteSync(recursive: true));
@@ -42,6 +43,7 @@ class _Fixture {
             : liveStages(keys, settings, glossary: controller.glossary, open: open,
                 http: FakeHttp((_) => throw StateError('unexpected HTTP'))));
     expect(controller.saveKey('test-credential'), isNull);
+    if (record) expect(controller.saveSettings(controller.settings.copyWith(saveSourceAudio: true)), isNull);
     if (open != null) expect(controller.setEngine(EngineChoice.qwenLive), isNull);
   }
 
@@ -189,7 +191,7 @@ void main() {
 
   test('switching recording off seals the WAV at that sample and hides Heard for the next sentence', () {
     fakeAsync((time) {
-      final f = _Fixture(FakeClock(time), script: [
+      final f = _Fixture(FakeClock(time), record: true, script: [
         Utterance('First sentence.', at: 0, seconds: 1), Utterance('Second sentence.', at: 1, seconds: 1),
       ]);
       f.run(time, (c) {
@@ -223,7 +225,7 @@ void main() {
       final ops = FileOps(pause: (_) {}, beforeAttempt: (_) {
         if (full) throw const FileSystemException('disk full (fake)');
       });
-      _Fixture(FakeClock(time), ops: ops).run(time, (c) {
+      _Fixture(FakeClock(time), ops: ops, record: true).run(time, (c) {
         time.elapse(const Duration(milliseconds: 500));
         final off = c.settings.copyWith(saveSourceAudio: false);
         full = true;
@@ -261,7 +263,7 @@ void main() {
 
   testWidgets('Models shows recording OFF immediately and ON applies only at the next Start', (tester) async {
     screen(tester, const Size(360, 780));
-    final c = _Fixture(TesterClock(tester)).controller;
+    final c = _Fixture(TesterClock(tester), record: true).controller;
     await tester.pumpWidget(LiveTranslatorApp(controller: c));
     await press(tester, keyed('start-stop'));
     try {

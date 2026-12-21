@@ -273,10 +273,13 @@ class _SettingsViewState extends State<SettingsView> {
       _infoCard(skin, 'Recordings', [
         RecordingUsage(controller: c),
         SwitchListTile(contentPadding: EdgeInsets.zero, title: const Text("Record each call's microphone audio"),
-            subtitle: const Text("One 16 kHz WAV next to the call, about 115 MB per hour, with the partner's voice "
-                'too. The app keeps it in its sessions folder on this device. Calls copied off the device (from the '
-                'phone to the PC, over USB) are files of their own: Delete in History removes only the files on the '
-                'device where it is pressed.'),
+            subtitle: const Text('Microphone recording is off by default for new installs. Text transcripts stay '
+                'in History on this device until you delete them; saved audio (translated voice clips and optional '
+                'microphone recordings) is pruned automatically after 14 days or 1.5 GB '
+                '(latest call under 14 days kept).\n\n'
+                'When enabled, the app saves both voices in one 16 kHz WAV (about 115 MB per hour) in its sessions '
+                'folder on this device. Delete in History removes only the files on the device where it is pressed. '
+                'Recordings copied off the device (from the phone to the PC, over USB) are separate copies.'),
             value: s.saveSourceAudio, onChanged: (v) => _modelsChanged(s.copyWith(saveSourceAudio: v))),
         if (c.running) Text(switch ((c.session!.recordingActive, s.saveSourceAudio)) {
           (true, _) => 'Recording this conversation now. Switching off stops recording immediately.',

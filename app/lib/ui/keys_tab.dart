@@ -38,7 +38,7 @@ class KeysProfileFormState extends State<KeysProfileForm> with AutomaticKeepAliv
   late final workspace = TextEditingController(text: c.keys.workspaceId);
   late String region = c.keys.region;
   late bool rights = c.keys.voiceRightsConfirmedSelf;
-  bool clearAlibaba = false, workspaceEdited = false;
+  bool clearAlibaba = false, clearGemini = false, clearOpenRouter = false, workspaceEdited = false;
   String? message;
   bool isError = false;
 
@@ -51,7 +51,8 @@ class KeysProfileFormState extends State<KeysProfileForm> with AutomaticKeepAliv
     super.dispose();
   }
 
-  bool get _dirty => clearAlibaba || alibaba.text.isNotEmpty || gemini.text.isNotEmpty || openrouter.text.isNotEmpty ||
+  bool get _dirty => clearAlibaba || clearGemini || clearOpenRouter ||
+      alibaba.text.isNotEmpty || gemini.text.isNotEmpty || openrouter.text.isNotEmpty ||
       region != c.keys.region || stock.text != c.keys.stockVoice || enrolled.text != c.keys.selfVoiceId ||
       workspace.text != c.keys.workspaceId || rights != c.keys.voiceRightsConfirmedSelf;
 
@@ -65,7 +66,8 @@ class KeysProfileFormState extends State<KeysProfileForm> with AutomaticKeepAliv
     final problem = c.saveKeys((store) => store.saveProfile(apiKey: alibaba.text, clearAlibaba: clearAlibaba,
         region: region, stockVoice: stock.text, selfVoiceId: enrolled.text, voiceRightsConfirmedSelf: rights,
         workspaceId: workspaceEdited ? workspace.text : null,
-        geminiApiKey: gemini.text, openrouterApiKey: openrouter.text));
+        geminiApiKey: gemini.text, clearGemini: clearGemini,
+        openrouterApiKey: openrouter.text, clearOpenRouter: clearOpenRouter));
     if (problem == null) {
       for (final field in [alibaba, gemini, openrouter]) { field.clear(); }
       stock.text = c.keys.stockVoice;
@@ -73,7 +75,7 @@ class KeysProfileFormState extends State<KeysProfileForm> with AutomaticKeepAliv
       workspace.text = c.keys.workspaceId;
       region = c.keys.region;
       rights = c.keys.voiceRightsConfirmedSelf;
-      clearAlibaba = workspaceEdited = false;
+      clearAlibaba = clearGemini = clearOpenRouter = workspaceEdited = false;
     }
     setState(() {
       isError = problem != null;
@@ -99,6 +101,13 @@ class KeysProfileFormState extends State<KeysProfileForm> with AutomaticKeepAliv
     ],
   ));
 
+  Widget _clearKey(String provider, TextEditingController field, bool clear, ValueChanged<bool> change) =>
+      CheckboxListTile(contentPadding: EdgeInsets.zero, title: Text('Clear $provider key'), value: clear,
+          onChanged: c.busy ? null : (v) => _edited(() {
+            change(v == true);
+            if (v == true) field.clear();
+          }));
+
   @override
   Widget build(BuildContext context) {
     super.build(context);
@@ -112,13 +121,13 @@ class KeysProfileFormState extends State<KeysProfileForm> with AutomaticKeepAliv
       if (c.keyStore.lastError case final error?) Text(error, style: TextStyle(color: AppTheme.of(context).errorText)),
       _field('key-field', 'Alibaba Model Studio API Key', alibaba, secret: true, saved: keys.hasKey,
           enabled: !clearAlibaba),
-      if (keys.hasKey) CheckboxListTile(contentPadding: EdgeInsets.zero, title: const Text('Clear Alibaba key'),
-          value: clearAlibaba, onChanged: c.busy ? null : (v) => _edited(() {
-            clearAlibaba = v == true;
-            if (clearAlibaba) alibaba.clear();
-          })),
-      _field('gemini-key-field', 'Google AI Studio API Key', gemini, secret: true, saved: keys.hasGeminiKey),
-      _field('openrouter-key-field', 'OpenRouter API Key', openrouter, secret: true, saved: keys.hasOpenRouterKey),
+      if (keys.hasKey) _clearKey('Alibaba', alibaba, clearAlibaba, (v) => clearAlibaba = v),
+      _field('gemini-key-field', 'Google AI Studio API Key', gemini, secret: true, saved: keys.hasGeminiKey,
+          enabled: !clearGemini),
+      if (keys.hasGeminiKey) _clearKey('Gemini', gemini, clearGemini, (v) => clearGemini = v),
+      _field('openrouter-key-field', 'OpenRouter API Key', openrouter, secret: true, saved: keys.hasOpenRouterKey,
+          enabled: !clearOpenRouter),
+      if (keys.hasOpenRouterKey) _clearKey('OpenRouter', openrouter, clearOpenRouter, (v) => clearOpenRouter = v),
       _field('self-voice-id-field', 'Your Enrolled Qwen Voice ID', enrolled),
       CheckboxListTile(key: const ValueKey('self-rights-checkbox'), contentPadding: EdgeInsets.zero, value: rights,
           title: const Text('I confirm rights to clone my own voice'),

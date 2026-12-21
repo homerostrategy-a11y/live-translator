@@ -32,7 +32,7 @@ import 'controller_history.dart';
 export '../providers/call_stages.dart';
 export 'controller_history.dart' show sentenceSearchText;
 
-const String appVersion = '0.5.0+27';
+const String appVersion = '0.6.0+28';
 
 class _Signal extends ChangeNotifier {
   void emit() => notifyListeners();

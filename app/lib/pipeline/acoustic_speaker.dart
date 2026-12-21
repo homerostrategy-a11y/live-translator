@@ -20,6 +20,7 @@ const _hz = 16000 / _fft;
 final _window = List.generate(_frame, (i) => .54 - .46 * math.cos(2 * math.pi * i / (_frame - 1)));
 final _cos = List.generate(256, (i) => math.cos(2 * math.pi * i / _fft));
 final _sin = List.generate(256, (i) => -math.sin(2 * math.pi * i / _fft));
+final _deemph = List.generate(17, (k) => 1 / (1 + .97 * .97 - 2 * .97 * math.cos(2 * math.pi * k / _fft)));
 final _reverse = List.generate(_frame, (i) {
   var j = 0;
   for (var b = 0; b < 9; b++) {
@@ -48,9 +49,11 @@ class _Stats {
 class _Analysis {
   final real = Float64List(_fft), imag = Float64List(_fft), power = Float64List(257);
   final mel = Float64List(16), correlation = Float64List(214);
+  final deemph = Float64List(17), residual = Float64List(_frame), resCorr = Float64List(215);
   final cepstra = List.generate(12, (_) => _Stats());
   final pitch = _Stats(), harmonicity = _Stats(), centroid = _Stats(), energy = _Stats();
-  double mixed = 0;
+  int _prevLag = 0, _prevFrame = -10;
+  double mixed = 0, _spectralPower = 0;
 
   // Real input, radix-2 butterflies, only the nonnegative frequencies are retained.
   void _spectrum(Float64List x, int at) {
@@ -93,6 +96,7 @@ class _Analysis {
       if (j > 0 && j <= 16) mel[j - 1] += p * (j + 1 - m);
       if (j < 16) mel[j] += p * (m - j);
     }
+    _spectralPower = mass;
     centroid.add(_hz * moment / mass);
     for (var j = 0; j < 16; j++) {
       mel[j] = math.log(math.max(mel[j], mass * 1e-8));
@@ -108,7 +112,7 @@ class _Analysis {
     return math.exp(logs / 256) * 256 / mass;
   }
 
-  double _pitch(Float64List x, int at, double flatness) {
+  ({double h, int lag, int pitchLag}) _pitch(Float64List x, int at) {
     var best = 38;
     // One-sample lag resolution, evaluating every other pair to bound the cost.
     for (var lag = 38; lag <= 213; lag++) {
@@ -122,7 +126,9 @@ class _Analysis {
       correlation[lag] = dot / math.sqrt(a * b + 1e-20);
       if (correlation[lag] > correlation[best]) best = lag;
     }
-    final h = correlation[best].clamp(0.0, 1.0);
+    // Cancellation needs the best integer alignment, even when a shorter lag gives a better pitch estimate.
+    final alignedLag = best;
+    final h = correlation[alignedLag].clamp(0.0, 1.0);
     // Prefer the first strong peak over an integer multiple with slightly better alignment.
     for (var i = 39; i < best; i++) {
       if (correlation[i] > .92 * h && correlation[i] > correlation[i - 1] && correlation[i] >= correlation[i + 1]) {
@@ -130,45 +136,127 @@ class _Analysis {
         break;
       }
     }
-    // Broadband transients can have accidental lag peaks. They contribute to overlap
-    // evidence but cannot on their own establish the pitch of a speaker.
-    if (h >= .32 && flatness < .45) pitch.add(math.log((16000 / best).clamp(75.0, 420.0)));
-    return h;
+    return (h: h, lag: alignedLag, pitchLag: best);
   }
 
-  // Interpolate peaks in log power. A strong second fundamental slightly off an octave
-  // (e.g. 125 and 260 Hz) can still have very high autocorrelation over a 25 ms frame.
-  bool _secondPitch(double h) {
-    var peak = 0.0, first = 0.0;
-    for (var k = 2; k <= 14; k++) {
-      peak = math.max(peak, power[k]);
+  double _peakHz(Float64List bins, int k) {
+    final p = bins[k];
+    if (p <= bins[k - 1] || p < bins[k + 1]) return 0;
+    final a = math.log(bins[k - 1] / p), b = math.log(bins[k + 1] / p);
+    final f = _hz * (k + .5 * (a - b) / (a + b));
+    return f >= 70 && f <= 440 ? f : 0;
+  }
+
+  // Undo pre-emphasis only for pitch peaks so a weak fundamental is not lost below its harmonics.
+  bool _distinctPeaks(double h, int pitchLag) {
+    var peak = 0.0, bandPower = 0.0;
+    for (var k = 1; k <= 15; k++) {
+      bandPower += power[k];
+      deemph[k] = power[k] * _deemph[k];
+      if (k >= 2 && k <= 14) peak = math.max(peak, deemph[k]);
     }
+    // When only high harmonics are present, window leakage can look like two peaks in an empty pitch band.
+    if (bandPower < .001 * _spectralPower) return false;
+    var first = 0.0, second = 0.0;
+    var firstBin = 0;
     for (var k = 2; k <= 14; k++) {
-      final p = power[k];
-      if (p < .07 * peak || p <= power[k - 1] || p < power[k + 1]) continue;
-      final a = math.log(power[k - 1] / p), b = math.log(power[k + 1] / p);
-      final f = _hz * (k + .5 * (a - b) / (a + b));
-      if (f < 70 || f > 440) continue;
+      if (deemph[k] < .20 * peak) continue;
+      final f = _peakHz(deemph, k);
+      if (f == 0) continue;
       if (first == 0) {
         first = f;
+        firstBin = k;
       } else {
-        final ratio = f / first;
-        return (ratio - ratio.round()).abs() > .04 && (h < .997 || ratio < 1.8);
+        second = f;
+        break;
+      }
+    }
+    if (first == 0) return false;
+    // De-emphasis can merge peaks two bins apart. Below the residual gate, require both raw peaks
+    // and the same de-emphasized power threshold before accepting the missing neighbor.
+    final k = firstBin + 2;
+    if (h < .55 && second == 0 && k <= 14 && deemph[k] >= .20 * peak && _peakHz(power, firstBin) > 0) {
+      second = _peakHz(power, k);
+    }
+    if (second == 0) return false;
+    final ratio = second / first;
+    if ((ratio - ratio.round()).abs() <= .14) return false;
+    // Two upper harmonics can survive even when the fundamental of a single voice is absent.
+    final f0 = 16000 / pitchLag, firstHarm = first / f0, secondHarm = second / f0;
+    final missingFundamental = h >= .90 && f0 >= 95 && firstHarm.round() >= 2 &&
+        (firstHarm - firstHarm.round()).abs() <= .08 && (secondHarm - secondHarm.round()).abs() <= .08;
+    return !missingFundamental;
+  }
+
+  bool _secondPitch(Float64List lp, int at, int lag, int pitchLag, double h, bool gliding) {
+    // Two voices can share a strong alignment lag and cancel together.
+    if (_distinctPeaks(h, pitchLag)) return true;
+    if (h < .55) return false;
+
+    // Subtract a scaled copy one pitch period back. A single voice cancels along with its harmonics.
+    final start = at >= lag ? 0 : lag, n = _frame - start;
+    if (n < 200) return false;
+    var dot = 0.0, aa = 0.0, bb = 0.0;
+    for (var k = start; k < _frame; k++) {
+      final u = lp[at + k], v = lp[at + k - lag];
+      dot += u * v;
+      aa += u * u;
+      bb += v * v;
+    }
+    final alpha = dot / (bb + 1e-20);
+    var resE = 0.0;
+    for (var k = start; k < _frame; k++) {
+      final r = lp[at + k] - alpha * lp[at + k - lag];
+      residual[k - start] = r;
+      resE += r * r;
+    }
+    final rr = resE / (aa + 1e-20);
+    if (rr < .018) return false;
+
+    // A second voice can remain periodic even near an octave. Check both neighbors to reject slow room hum.
+    final maxLag = math.min(213, n - 48);
+    for (var l = 37; l <= maxLag + 1; l++) {
+      var cross = 0.0, a = 0.0, b = 0.0;
+      for (var i = l; i < n; i += 3) {
+        final u = residual[i], v = residual[i - l];
+        cross += u * v;
+        a += u * u;
+        b += v * v;
+      }
+      resCorr[l] = cross / math.sqrt(a * b + 1e-20);
+    }
+    for (var l = 38; l <= maxLag; l++) {
+      if (resCorr[l] >= .62 && resCorr[l] > resCorr[l - 1] && resCorr[l] >= resCorr[l + 1]) {
+        // A changing pitch leaves a residual near its own period and twice that period.
+        if (gliding && ((l - pitchLag).abs() <= math.max(6, (.08 * pitchLag).floor()) ||
+            (l - 2 * pitchLag).abs() <= math.max(10, (.16 * pitchLag).floor()))) {
+          continue;
+        }
+        if ((l - pitchLag).abs() <= 1 && resCorr[l] < .85) continue;
+        return true;
       }
     }
     return false;
   }
 
-  void analyze(Float64List x, int at, double level, double floor) {
+  void analyze(Float64List x, Float64List lp, int frameIndex, double level, double floor) {
+    final at = frameIndex * _hop;
     _spectrum(x, at);
-    final flatness = _features(), h = _pitch(x, at, flatness);
+    final flatness = _features(), p = _pitch(x, at);
+    final gliding = _prevLag > 0 && frameIndex - _prevFrame <= 2 && (p.pitchLag - _prevLag).abs() >= 2;
+    // Broadband transients can contribute to overlap but cannot establish a speaker's pitch.
+    if (p.h >= .32 && flatness < .45) {
+      pitch.add(math.log((16000 / p.pitchLag).clamp(75.0, 420.0)));
+      _prevLag = p.pitchLag;
+      _prevFrame = frameIndex;
+    }
     energy.add(level);
-    harmonicity.add(h);
+    harmonicity.add(p.h);
     if (level > 4 * floor) {
-      if (_secondPitch(h)) {
+      if (_secondPitch(lp, at, p.lag, p.pitchLag, p.h, gliding)) {
         mixed++;
-      } else if (h < .58) {
-        mixed += flatness > .16 ? .65 : .34;
+      } else if (p.h < .45 && flatness > .24) {
+        mixed += .65;
       }
     }
   }
@@ -185,7 +273,7 @@ class _Analysis {
     if (vector == null) return null;
     return SpeakerCue(embedding: vector, voicedMs: math.min(durationMs, energy.n * 10 + 20),
         snrDb: 10 * math.log(energy.mean / floor) / math.ln10,
-        overlapProb: (mixed / energy.n * 1.25).clamp(0.0, 1.0));
+        overlapProb: (mixed / energy.n * 1.15).clamp(0.0, 1.0));
   }
 }
 
@@ -203,6 +291,13 @@ SpeakerCue? extractAcousticCue(Uint8List pcm16k) {
   for (var i = 0; i < count; i++) {
     x[i] -= bias;
   }
+  // Suppress high formants before integer-lag cancellation, leaving the embedding input unchanged.
+  final lp = Float64List(count);
+  var s = x[0];
+  for (var i = 0; i < count; i++) {
+    s += .22 * (x[i] - s);
+    lp[i] = s;
+  }
   final levels = <double>[];
   for (var at = 0; at + _frame <= count; at += _hop) {
     var sum = 0.0;
@@ -217,7 +312,7 @@ SpeakerCue? extractAcousticCue(Uint8List pcm16k) {
   final gate = math.max(32.0 * 32, floor * 3.2);
   final analysis = _Analysis();
   for (var i = 0; i < levels.length; i++) {
-    if (levels[i] >= gate) analysis.analyze(x, i * _hop, levels[i], floor);
+    if (levels[i] >= gate) analysis.analyze(x, lp, i, levels[i], floor);
   }
   return analysis.result(floor, count ~/ 16);
 }

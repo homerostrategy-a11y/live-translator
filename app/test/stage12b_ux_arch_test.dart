@@ -65,7 +65,7 @@ void main() {
   testWidgets('REC and warning semantics, and the visible cost of pausing a recorded side', (t) async {
     final c = controllerFor(t, ops: FileOps())
       ..saveKey('fixture')
-      ..setTranscriptViewMode(TranscriptViewMode.speakers)
+      ..saveSettings(const AppSettings(saveSourceAudio: true, transcriptViewMode: TranscriptViewMode.speakers))
       ..setDirectionFilter(DirectionFilter.you);
     await t.pumpWidget(LiveTranslatorApp(controller: c));
     await press(t, keyed('start-stop'));

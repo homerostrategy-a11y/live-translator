@@ -272,7 +272,7 @@ void main() {
         final t = _App(async);
         final c = t.controller;
         c.saveSettings(
-            c.settings.copyWith(outputDeviceId: 'dev-headset', earSplit: EarSplit.enLeft));
+            c.settings.copyWith(outputDeviceId: 'dev-headset', earSplit: EarSplit.enLeft, saveSourceAudio: true));
         unawaited(c.start());
         async.elapse(const Duration(milliseconds: 100));
         expect([t.foreground.starts, t.mic!.starts, t.audio.opens], [1, 1, 0]);
@@ -673,6 +673,7 @@ void main() {
     fakeAsync((async) {
       final t = _App(async);
       final c = t.controller;
+      expect(c.saveSettings(c.settings.copyWith(saveSourceAudio: true)), isNull);
       // A folder stands where the call's recording would go.
       final id = FileJournal.create(c.paths.sessionsDir, t.clock.wallNow).callId;
       Directory(joinPath(c.paths.sessionsDir.path, '$id.wav')).createSync(recursive: true);
@@ -689,13 +690,13 @@ void main() {
     });
   });
 
-  test('the recording switch reaches the call: off, a live call and the demo record nothing', () {
+  test('a fresh live conversation and the demo keep transcripts without a microphone WAV', () {
     for (final live in [true, false]) {
       fakeAsync((async) {
         final t = _App(async, key: live);
         final c = t.controller;
         if (!live) c.setEngine(EngineChoice.offlineDemo);
-        expect(c.saveSettings(c.settings.copyWith(saveSourceAudio: false)), isNull);
+        expect(c.settings.saveSourceAudio, isFalse);
         unawaited(c.start());
         async.elapse(const Duration(seconds: 10));
         t.stop(async);

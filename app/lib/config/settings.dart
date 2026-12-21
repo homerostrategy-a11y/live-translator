@@ -324,7 +324,7 @@ class AppSettings {
     this.audioMode = AudioRoutingMode.headsetFullDuplex,
     this.smoothnessMode = PlaybackSmoothnessMode.instantStream,
     this.outputDeviceId = '',
-    this.saveSourceAudio = true,
+    this.saveSourceAudio = false,
     this.detectSpeakers = true,
   }) : _sttModel = openrouterSttModel, _translatorModel = openrouterTranslatorModel;
 
@@ -347,7 +347,7 @@ class AppSettings {
         audioMode: AudioRoutingMode.fromId(j['audio_mode']?.toString()),
         smoothnessMode: PlaybackSmoothnessModeMeta.fromId(j['smoothness_mode']?.toString()),
         outputDeviceId: j['output_device_id']?.toString() ?? '',
-        saveSourceAudio: j['save_source_audio'] != false,
+        saveSourceAudio: j['save_source_audio'] == true,
         detectSpeakers: j['detect_speakers'] != false,
       );
 

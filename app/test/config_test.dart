@@ -3,12 +3,14 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:live_translator_2/config/keys.dart';
 import 'package:live_translator_2/config/paths.dart';
 import 'package:live_translator_2/config/settings.dart';
 import 'package:live_translator_2/store/files.dart';
 import 'package:live_translator_2/ui/controller.dart';
+import 'package:live_translator_2/ui/keys_tab.dart';
 
 import 'fakes/scripted_file_ops.dart';
 
@@ -128,6 +130,138 @@ void main() {
       expect(store.load().source, KeySource.own);
     });
 
+    test('clearing one provider overrides typed text and preserves the other keys and voice settings', () {
+      final store = KeyStore(own);
+      store.saveProfile(apiKey: fakeOwnKey, geminiApiKey: 'fake-google', openrouterApiKey: 'fake-router',
+          workspaceId: 'workspace', stockVoice: 'Rose');
+      expect(store.load().secretValues, unorderedEquals([fakeOwnKey, 'workspace', 'fake-google', 'fake-router']));
+      store.saveProfile(clearGemini: true, geminiApiKey: 'discard', openrouterApiKey: ' ');
+      final first = KeyStore(own).load();
+      expect((first.hasGeminiKey, first.geminiApiKey, first.openrouterApiKey), (false, '', 'fake-router'));
+      store.saveProfile(clearOpenRouter: true, openrouterApiKey: 'discard');
+      final last = KeyStore(own).load();
+      expect((last.hasOpenRouterKey, last.openrouterApiKey, last.hasGeminiKey), (false, '', false));
+      expect((last.apiKey, last.workspaceId, last.stockVoice), (fakeOwnKey, 'workspace', 'Rose'));
+      final saved = jsonDecode(own.readAsStringSync()) as Map<String, Object?>;
+      expect([saved['gemini_api_key'], saved['openrouter_api_key']], ['', '']);
+    });
+
+    test('a local Gemini clear leaves the read-only v1 Alibaba key available across profile edits', () {
+      final original = jsonEncode({'dashscope_api_key': fakeV1Key, 'gemini_api_key': 'fake-google'});
+      v1.parent.createSync(recursive: true);
+      v1.writeAsStringSync(original);
+      own.writeAsStringSync('{"gemini_api_key":""}');
+      final store = KeyStore(own, v1File: v1);
+      final inherited = store.load();
+      expect((inherited.source, inherited.apiKey, inherited.hasGeminiKey),
+          (KeySource.liveTranslator1, fakeV1Key, false));
+      store.saveProfile(stockVoice: 'Rose');
+      final saved = store.load();
+      expect((saved.source, saved.apiKey, saved.hasGeminiKey, saved.stockVoice),
+          (KeySource.own, fakeV1Key, false, 'Rose'));
+      store.saveProfile(clearAlibaba: true);
+      final again = KeyStore(own, v1File: v1).load();
+      expect((again.source, again.apiKey, again.hasGeminiKey), (KeySource.liveTranslator1, fakeV1Key, false));
+      expect(v1.readAsStringSync(), original);
+    });
+
+    test('clearing inherited Gemini then local Alibaba falls back only to v1 Alibaba', () {
+      v1.parent.createSync(recursive: true);
+      v1.writeAsStringSync(jsonEncode({'dashscope_api_key': fakeV1Key, 'gemini_api_key': 'fake-google'}));
+      final store = KeyStore(own, v1File: v1);
+      expect(store.load().hasGeminiKey, isTrue);
+      store.saveProfile(clearGemini: true);
+      expect(store.load().source, KeySource.own);
+      store.saveProfile(clearAlibaba: true);
+      final keys = store.load();
+      expect((keys.source, keys.apiKey, keys.hasKey, keys.hasGeminiKey),
+          (KeySource.liveTranslator1, fakeV1Key, true, false));
+    });
+
+    test('revoked voice rights survive clearing both keys, falling back to v1 and editing the profile', () {
+      v1.parent.createSync(recursive: true);
+      v1.writeAsStringSync(jsonEncode({
+        'dashscope_api_key': fakeV1Key,
+        'gemini_api_key': 'fake-google',
+        'dashscope_self_voice_id': 'enrolled',
+        'voice_rights_confirmed_self': true,
+      }));
+      final store = KeyStore(own, v1File: v1);
+      expect(store.load().voiceRightsConfirmedSelf, isTrue);
+      store.saveProfile(clearAlibaba: true, voiceRightsConfirmedSelf: false);
+      store.saveProfile(clearGemini: true);
+      final fallback = store.load();
+      expect((fallback.source, fallback.hasKey, fallback.hasGeminiKey), (KeySource.liveTranslator1, true, false));
+      expect(fallback.selfVoiceId, 'enrolled');
+      expect(fallback.voiceRightsConfirmedSelf, isFalse);
+      store.saveProfile(stockVoice: 'Rose');
+      final saved = KeyStore(own, v1File: v1).load();
+      expect((saved.source, saved.hasGeminiKey, saved.voiceRightsConfirmedSelf), (KeySource.own, false, false));
+    });
+
+    test('an OpenRouter clear survives adopting Gemini from v1 and then clearing it', () {
+      v1.parent.createSync(recursive: true);
+      v1.writeAsStringSync('{"gemini_api_key":"fake-google","openrouter_api_key":"fake-router"}');
+      own.writeAsStringSync('{"openrouter_api_key":""}');
+      final store = KeyStore(own, v1File: v1);
+      final keys = store.load();
+      expect((keys.source, keys.geminiApiKey, keys.hasOpenRouterKey),
+          (KeySource.liveTranslator1, 'fake-google', false));
+      store.saveProfile(stockVoice: 'Rose');
+      expect(store.load().source, KeySource.own);
+      store.saveProfile(clearGemini: true);
+      expect(KeyStore(own, v1File: v1).load().hasAnyKey, isFalse);
+    });
+
+    test('clearing the last keys keeps them cleared across reloads and edits with a read-only v1 profile', () {
+      const original = '{"gemini_api_key":"fake-google","openrouter_api_key":"fake-router"}';
+      v1.parent.createSync(recursive: true);
+      v1.writeAsStringSync(original);
+      final store = KeyStore(own, v1File: v1);
+      expect(store.load().source, KeySource.liveTranslator1);
+      store.saveProfile(clearGemini: true, clearOpenRouter: true);
+      expect(store.load().hasAnyKey, isFalse);
+      store.saveProfile(stockVoice: 'Rose');
+      expect(KeyStore(own, v1File: v1).load().hasAnyKey, isFalse);
+      expect(v1.readAsStringSync(), original);
+    });
+
+    for (final (name, key) in [('Gemini', 'gemini-key-field'), ('OpenRouter', 'openrouter-key-field')]) {
+      testWidgets('Clear $name key disables and resets its field and persists only on Save', (tester) async {
+        final paths = AppPaths.inFolder(tmp, Directory(joinPath(tmp.path, 'history')));
+        final c = AppController(paths: paths, ops: FileOps());
+        addTearDown(c.dispose);
+        var dirty = false;
+        await tester.pumpWidget(MaterialApp(home: Scaffold(body: SingleChildScrollView(
+            child: KeysProfileForm(controller: c, onDirtyChanged: (value) => dirty = value)))));
+        final field = find.byKey(ValueKey(key)), clear = find.text('Clear $name key');
+        Future<void> tap(Finder target) async {
+          await tester.ensureVisible(target);
+          await tester.tap(target);
+          await tester.pumpAndSettle();
+        }
+        final save = find.widgetWithText(FilledButton, 'Save');
+        expect(clear, findsNothing);
+        await tester.enterText(field, 'fake-key');
+        await tap(save);
+        expect(c.keys.hasAnyKey, isTrue);
+        expect(dirty, isFalse);
+        await tester.enterText(field, 'discard');
+        await tap(clear);
+        final disabled = tester.widget<TextField>(field);
+        expect((disabled.enabled, disabled.controller!.text, dirty), (false, '', true));
+        expect(c.keyStore.load().hasAnyKey, isTrue);
+        await tap(clear);
+        expect(dirty, isFalse);
+        await tap(clear);
+        expect(dirty, isTrue);
+        await tap(save);
+        expect((c.keys.hasGeminiKey, c.keys.hasOpenRouterKey, c.keyStore.load().hasAnyKey), (false, false, false));
+        expect(clear, findsNothing);
+        expect((tester.widget<TextField>(field).enabled, dirty), (true, false));
+      });
+    }
+
     test('a Token Plan key is refused', () {
       final store = KeyStore(own);
       expect(() => store.save('sk-sp-fake-token-plan'), throwsFormatException);
@@ -157,6 +291,18 @@ void main() {
       expect(store.lastError, isNot(contains(fakeOwnKey)));
       expect(() => store.save('sk-fake-new-2222222222'), throwsFormatException);
       expect(own.readAsStringSync(), '{"dashscope_api_key": "$fakeOwnKey"');
+    });
+
+    test('a damaged or unreadable local profile blocks v1 fallback without exposing either key', () {
+      v1.parent.createSync(recursive: true);
+      v1.writeAsStringSync(jsonEncode({'dashscope_api_key': fakeV1Key}));
+      own.writeAsStringSync('{"dashscope_api_key": "$fakeOwnKey"');
+      for (final local in [own, _FaultyFile(own, noLook: true)]) {
+        final store = KeyStore(local, v1File: v1);
+        expect(store.load().hasAnyKey, isFalse);
+        expect(store.lastError, isNotNull);
+        expect(store.lastError, isNot(anyOf(contains(fakeOwnKey), contains(fakeV1Key))));
+      }
     });
 
     test('USB takes only the eight v1 profile fields and deletes the dropped copy', () {
@@ -382,16 +528,18 @@ void main() {
   });
 
   group('Settings', () {
-    test('a fresh install records with Qwen, damaged settings open Offline Demo with recording off', () {
+    test('only an explicit opt-in records microphone audio, including on existing profiles', () {
       final paths = AppPaths.inFolder(tmp, Directory(joinPath(tmp.path, 'history')));
       final f = paths.settings;
       final store = SettingsStore(f);
       final fresh = store.load();
       expect([fresh.engine, fresh.saveSourceAudio, fresh.earSplit, store.lastError],
-          [EngineChoice.qwenLive, true, EarSplit.zhLeft, null]);
-      store.save(const AppSettings(earSplit: EarSplit.enLeft, outputDeviceId: 'dev-headset', saveSourceAudio: false));
+          [EngineChoice.qwenLive, false, EarSplit.zhLeft, null]);
+      expect(AppSettings.fromJson({}).saveSourceAudio, isFalse);
+      expect(AppSettings.fromJson({'save_source_audio': 'true'}).saveSourceAudio, isFalse);
+      store.save(const AppSettings(earSplit: EarSplit.enLeft, outputDeviceId: 'dev-headset', saveSourceAudio: true));
       final back = store.load();
-      expect([back.earSplit, back.outputDeviceId, back.saveSourceAudio], [EarSplit.enLeft, 'dev-headset', false]);
+      expect([back.earSplit, back.outputDeviceId, back.saveSourceAudio], [EarSplit.enLeft, 'dev-headset', true]);
       f.writeAsStringSync('not json');
       const warning = 'Settings file could not be read; using Offline Demo with recording off. '
           'Review Settings before starting.';

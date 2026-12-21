@@ -79,20 +79,34 @@ class KeyStore {
 
   Keys _load() {
     lastError = null;
-    var ownPreferences = const Keys();
+    var ownJson = const <String, Object?>{};
     for (final (file, source) in [(ownFile, KeySource.own), if (v1File != null) (v1File!, KeySource.liveTranslator1)]) {
-      final json = _read(file);
-      if (json == null) continue;
+      final raw = _read(file);
+      if (raw == null) {
+        // An unreadable local profile may hold clears or revoked voice rights.
+        if (source == KeySource.own && lastError != null) break;
+        continue;
+      }
+      final json = source == KeySource.own ? raw : _filterV1(ownJson, raw);
       if (_text(json['dashscope_api_key']).startsWith('sk-sp-')) lastError = tokenPlanRefused;
       final keys = Keys._from(json, source: source, path: file.path);
       if (keys.hasAnyKey) return keys;
-      if (source == KeySource.own) ownPreferences = Keys._from(json);
+      if (source == KeySource.own) ownJson = json;
     }
-    return ownPreferences;
+    return Keys._from(ownJson);
   }
 
+  // Clearing Alibaba locally still allows its read-only v1 key. Other clears suppress only that provider.
+  static const _suppressibleV1Keys = {'gemini_api_key', 'openrouter_api_key'};
   static const _textFields = {'dashscope_api_key', 'dashscope_region', 'dashscope_workspace_id',
-      'dashscope_stock_voice', 'dashscope_self_voice_id', 'gemini_api_key', 'openrouter_api_key'};
+      'dashscope_stock_voice', 'dashscope_self_voice_id', ..._suppressibleV1Keys};
+
+  Map<String, Object?> _filterV1(Map<String, Object?> own, Map<String, Object?> v1) {
+    final filtered = Map.of(v1);
+    filtered.removeWhere((field, _) => _suppressibleV1Keys.contains(field) && own[field] == '');
+    if (own[_rights] == false) filtered[_rights] = false;
+    return filtered;
+  }
 
   /// One allowlist for replacing an imported profile or adopting the effective v1 fallback into our own file.
   Map<String, Object?> _replaceProfile(Map<String, Object?> existing, Map<String, Object?> profile) => {
@@ -208,15 +222,22 @@ class KeyStore {
     _write(profile);
   }
 
-  /// Blank secret fields mean keep. A supplied workspace is explicit, even when replacing the Alibaba key.
+  /// Blank secret fields keep saved keys unless explicitly cleared. A supplied workspace is explicit.
   void saveProfile({String apiKey = '', bool clearAlibaba = false, String? region, String? stockVoice,
       String? selfVoiceId, String? workspaceId, String geminiApiKey = '', String openrouterApiKey = '',
-      bool? voiceRightsConfirmedSelf}) {
+      bool clearGemini = false, bool clearOpenRouter = false, bool? voiceRightsConfirmedSelf}) {
     final key = _validatedKey(apiKey);
     var profile = _existing();
-    if (!Keys._from(profile).hasAnyKey && v1File != null) {
-      final v1 = _read(v1File!);
-      if (v1 != null && Keys._from(v1).hasAnyKey) profile = _replaceProfile(profile, v1);
+    if (v1File != null && !Keys._from(profile).hasAnyKey) {
+      final filtered = _filterV1(profile, _read(v1File!) ?? const {});
+      if (Keys._from(filtered).hasAnyKey) {
+        profile = {
+          ..._replaceProfile(profile, filtered),
+          for (final field in _suppressibleV1Keys)
+            if (profile[field] == '') field: '',
+          if (profile[_rights] == false) _rights: false,
+        };
+      }
     }
     if (clearAlibaba || key.isNotEmpty) {
       _replaceAlibaba(profile, clearAlibaba ? '' : key);
@@ -228,8 +249,9 @@ class KeyStore {
       if (stockVoice != null) 'dashscope_stock_voice': _text(stockVoice, 'Tina'),
       if (selfVoiceId != null) 'dashscope_self_voice_id': selfVoiceId.trim(),
       if (workspaceId != null) 'dashscope_workspace_id': workspaceId.trim(),
-      if (geminiApiKey.trim().isNotEmpty) 'gemini_api_key': geminiApiKey.trim(),
-      if (openrouterApiKey.trim().isNotEmpty) 'openrouter_api_key': openrouterApiKey.trim(),
+      if (clearGemini || geminiApiKey.trim().isNotEmpty) 'gemini_api_key': clearGemini ? '' : geminiApiKey.trim(),
+      if (clearOpenRouter || openrouterApiKey.trim().isNotEmpty)
+        'openrouter_api_key': clearOpenRouter ? '' : openrouterApiKey.trim(),
       _rights: ?voiceRightsConfirmedSelf,
     });
     _write(profile);
